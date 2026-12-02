@@ -1,0 +1,124 @@
+/* RECON brand: white, green, gold. Loaded last — edit the 4 variables below to retune the whole app. */
+:root {
+  --primary: #154b12; --primary-dark: #0e3409; --secondary: #1b5418;
+  --gold: #c9a227; --gold-dark: #a8861a; --gold-light: #f6ecc4; --gold-bright: #e6c65c;
+  --bg: #ffffff; --surface: #ffffff;
+}
+body { background: #fbfaf5; }
+/* sidebar: green with gold accents */
+.sidebar { background: linear-gradient(180deg, #1b5418 0%, #0e3409 100%); border-right: 3px solid var(--gold); }
+.sidebar-header h2 { color: var(--gold-bright); letter-spacing: .5px; }
+.sidebar-header .subtitle, .sidebar-header .sub-label { color: rgba(255,255,255,.85); }
+.sidebar-header { border-bottom: 1px solid rgba(201,162,39,.45); }
+.avatar { background: var(--gold); color: var(--primary-dark); }
+.nav-item i, .nav-item[data-page] i { background: rgba(201,162,39,.18) !important; color: var(--gold-bright) !important; }
+.nav-item:hover { background: rgba(201,162,39,.14); }
+.nav-item.active { background: rgba(201,162,39,.22); border-left-color: var(--gold); color: #fff; }
+.nav-item.active i { background: var(--gold) !important; color: var(--primary-dark) !important; }
+/* header + cards: white with gold rules */
+.header { background: #fff; border-bottom: 3px solid var(--gold); }
+.header h1 { color: var(--primary); }
+.card { border-top: 3px solid var(--gold); }
+.card-header { border-bottom: 1px solid var(--gold-light); }
+.card-header h3 i, .card-header h3 .fas { color: var(--gold-dark); }
+.stat-icon { background: var(--gold-light) !important; color: var(--gold-dark) !important; }
+.stat-card { border-left: 4px solid var(--gold); }
+/* buttons */
+.btn-primary { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); box-shadow: 0 0 0 2px var(--gold); }
+.btn-outline { border-color: var(--gold); color: var(--primary); background: #fff; }
+.btn-outline:hover { background: var(--gold-light); border-color: var(--gold-dark); }
+.btn-gold, .btn-warning { background: var(--gold); color: #1c1600; border-color: var(--gold-dark); }
+th { background: var(--gold-light); color: var(--primary-dark); }
+a { color: var(--primary); }
+.notif-item.unread { background: var(--gold-light); border-left-color: var(--gold); }
+.notif-badge { background: var(--gold); color: #1c1600; }
+.bottom-nav button.active, .bottom-nav button:active { color: var(--gold-dark); }
+.form-control:focus, input:focus, select:focus, textarea:focus { border-color: var(--gold) !important; box-shadow: 0 0 0 3px rgba(201,162,39,.25) !important; outline: none; }
+/* dark mode keeps the same palette on dark green */
+[data-theme="dark"] body { background: #0b1a0a; }
+[data-theme="dark"] .header { background: #14211a; border-bottom-color: var(--gold); }
+[data-theme="dark"] .header h1 { color: var(--gold-bright); }
+[data-theme="dark"] .card-header { border-bottom-color: #3a3418; }
+[data-theme="dark"] th { background: #2a2a12; color: var(--gold-bright); }
+[data-theme="dark"] .btn-outline { background: transparent; color: var(--gold-bright); }
+[data-theme="dark"] .stat-icon { background: #2a2a12 !important; }
+[data-theme="dark"] .notif-item.unread { background: #2a2a12; }
+/* login page */
+.login-container, .container { border-top: 4px solid var(--gold); }
+.tab.active { color: var(--primary) !important; border-bottom-color: var(--gold) !important; }
+.tab:hover { color: var(--gold-dark) !important; }
+
+/* Shield import page */
+.shi-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:14px; margin-bottom:18px; }
+.shi-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+.shi-top h4 { margin:0; color:#154b12; }
+.shi-badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid #154b12; white-space:nowrap; }
+.shi-ok { background:#154b12; color:#fff; } .shi-warn { background:#c9a227; color:#154b12; border-color:#c9a227; } .shi-muted { background:#fff; color:#154b12; }
+.shi-actions { margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; }
+.shi-scroll { max-height:55vh; overflow:auto; }
+.shi-rule { border:1px solid #d6dfd2; border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+.shi-rule label { display:block; font-size:13px; margin-top:6px; } .shi-rule h4 { margin:0 0 6px; }
+.shi-pw { display:flex; gap:8px; }
+.shi-row-new td { background:rgba(21,75,18,.07); } .shi-row-changed td { background:rgba(201,162,39,.18); }
+[data-theme="dark"] .shi-top h4 { color:#e8d58a; } [data-theme="dark"] .shi-muted { background:transparent; color:#e8d58a; border-color:#e8d58a; }
+
+/* v23: platoon registration (nominal roll) */
+.rl-sum { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.rl-stat { background:#fff; border:1px solid #d6dfd2; border-left:5px solid #154b12; border-radius:10px; padding:10px 14px; }
+.rl-stat.rl-warn { border-left-color:#c9a227; }
+.rl-note { border:1px solid #d6dfd2; background:#f6f8f4; border-radius:10px; padding:10px 12px; margin:10px 0; }
+.rl-note.rl-on { border-color:#b3261e; background:#fdf0ee; } .rl-note.rl-good { border-color:#154b12; background:#eef6ec; }
+.rl-badge { font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; border:1px solid #154b12; white-space:nowrap; }
+.rl-ok { background:#154b12; color:#fff; } .rl-warn.rl-badge { background:#c9a227; color:#154b12; border-color:#c9a227; } .rl-muted { background:#fff; color:#154b12; } .rl-bad { background:#b3261e; color:#fff; border-color:#b3261e; }
+.rl-sub { font-size:12px; margin-top:2px; } .rl-bad-t { color:#b3261e; }
+.rl-act { white-space:nowrap; } .rl-scroll { overflow:auto; }
+.rl-modal .modal-body { max-height:72vh; overflow:auto; }
+.rl-drop { border:2px dashed #154b12; border-radius:12px; padding:14px; margin-bottom:12px; }
+.rl-chips { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; }
+.rl-chip { font-weight:700; font-size:13px; padding:4px 10px; border-radius:999px; border:1px solid #154b12; }
+.rl-c-err { background:#b3261e; color:#fff; border-color:#b3261e; } .rl-c-warn { background:#c9a227; color:#154b12; border-color:#c9a227; } .rl-c-fix { background:#1d5fa8; color:#fff; border-color:#1d5fa8; }
+.rl-h { margin:14px 0 6px; } .rl-h.rl-e { color:#b3261e; } .rl-h.rl-w { color:#8a6d00; }
+.rl-issues { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.rl-iss { border:1px solid #d6dfd2; border-left:5px solid #888; border-radius:8px; padding:8px 10px; cursor:pointer; }
+.rl-iss.rl-e { border-left-color:#b3261e; background:#fdf6f5; } .rl-iss.rl-w { border-left-color:#c9a227; background:#fffaf0; } .rl-iss.rl-f { border-left-color:#1d5fa8; background:#f3f8fd; cursor:default; }
+.rl-fix { margin-top:4px; font-size:13px; } .rl-ex { display:inline-block; background:#eef6ec; border-radius:6px; padding:1px 7px; margin-left:4px; }
+.rl-fixed { margin-top:12px; } .rl-fixed summary { cursor:pointer; color:#1d5fa8; font-weight:700; }
+.rl-grid-wrap { overflow:auto; max-height:46vh; border:1px solid #d6dfd2; border-radius:8px; }
+.rl-grid { border-collapse:collapse; font-size:13px; width:max-content; min-width:100%; }
+.rl-grid th { position:sticky; top:0; background:#154b12; color:#fff; padding:6px 8px; text-align:left; z-index:1; }
+.rl-grid tbody th { position:static; background:#eef2ec; color:#154b12; text-align:center; }
+.rl-grid td { border:1px solid #e1e7de; padding:0; } .rl-grid input { width:100%; border:0; padding:6px 8px; background:transparent; font:inherit; min-width:60px; }
+.rl-grid td.rl-g-error { background:#f8c9c4; } .rl-grid td.rl-g-warn { background:#fbe9a8; } .rl-grid td.rl-g-fixed { background:#cfe3f6; }
+.rl-ro td { padding:5px 8px; white-space:nowrap; }
+.rl-set label { display:block; margin-top:8px; }
+[data-theme="dark"] .rl-stat, [data-theme="dark"] .rl-note { background:#1d2a1b; color:#e7efe4; } [data-theme="dark"] .rl-iss { color:#e7efe4; background:#1d2a1b; }
+@media (max-width:640px) { .rl-modal { width:98vw; max-width:98vw; } .rl-grid-wrap { max-height:38vh; } }
+
+/* roll: competition choice */
+.rl-comps{border:1px solid #d9e2d4;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.rl-comps legend{font-size:14px;padding:0 6px;width:auto}
+.rl-cb{display:inline-flex;align-items:center;gap:6px;margin:4px 14px 4px 0;cursor:pointer}
+
+/* competitions */
+.cp-card{margin-bottom:12px}.cp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.cp-top h3{margin:0}
+.cp-rec{border:1px solid #d9e2d4;border-radius:8px;padding:10px 12px;margin-bottom:10px}.cp-rec h4{margin:0 0 8px;color:#154b12}.cp-sub{font-weight:normal;font-size:12px;color:#666;margin-left:8px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}.cp-grid label{font-size:12px;display:block}
+.cp-grand{font-size:16px;text-align:right;margin-top:6px}
+
+/* Orders: upload, scan summary, search */
+.ord-search { display:flex; gap:10px; align-items:center; margin:8px 0 12px; }
+.ord-search input { flex:1; }
+.ord-count { color:#666; font-size:13px; white-space:nowrap; }
+.ord-scan { border:1px dashed #1a5c18; border-radius:8px; padding:12px; margin-bottom:14px; background:#f4f9f3; }
+.ord-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.ord-msg { font-size:13px; } .ord-ok { color:#1a5c18; } .ord-warn { color:#8a5a00; } .ord-bad { color:#b00020; }
+.ord-bar { height:6px; background:#dfe8de; border-radius:3px; overflow:hidden; margin:4px 0 8px; } .ord-bar > div { height:100%; width:0; background:#1a5c18; transition:width .2s; }
+.ord-item .document-info { min-width:0; }
+.ord-sum { margin:6px 0 2px; color:#333; font-size:14px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.ord-sum.ord-open { display:block; -webkit-line-clamp:unset; }
+.ord-more { background:none; border:0; color:#1a5c18; padding:0; font-size:13px; cursor:pointer; text-decoration:underline; }
+.ord-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.ord-chip { background:#e6f0e5; color:#154b12; border:0; border-radius:12px; padding:3px 10px; font-size:12px; cursor:pointer; }
+.ord-chip:hover { background:#d3e6d1; }
+.ord-snip { margin:6px 0 0; font-size:13px; color:#555; font-style:italic; }
