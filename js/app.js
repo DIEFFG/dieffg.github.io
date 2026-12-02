@@ -3398,89 +3398,11 @@ function logout() {
   }
 
   // ==================== ORDERS ====================
-  function loadOrders() {
-    google.script.run
-      .withSuccessHandler(function(data) {
-        var container = document.getElementById('ordersGrid');
-        if (!container) { hideLoading(); return; }
-        
-        if (!data || data.length === 0) {
-          container.innerHTML = '<div class="empty-state"><i class="fas fa-gavel"></i><h3>No Orders Available</h3></div>';
-          hideLoading();
-          return;
-        }
-        
-        var html = '<div class="document-list">';
-        for (var i = 0; i < data.length; i++) {
-          var o = data[i];
-          var fileUrl = o.file_url || '';
-          var downloadBtn = fileUrl ? 
-            (isLoggedIn() ?
-              '<a href="' + fileUrl + '" target="_blank" class="btn btn-primary btn-sm"><i class="fas fa-download"></i> Download</a>' :
-              '<button class="btn btn-outline btn-sm" onclick="redirectToLogin()"><i class="fas fa-lock"></i> Login</button>') : '';
-          var deleteBtn = isAdmin() ? ' <button class="btn btn-danger btn-sm" onclick="deleteOrder(\'' + o.id + '\')"><i class="fas fa-trash"></i></button>' : '';
-          
-          var subtitle = [];
-          if (o.order_type) subtitle.push(escapeHtml(o.order_type));
-          if (o.reference_number) subtitle.push(escapeHtml(o.reference_number));
-          if (o.issued_by) subtitle.push('Issued by: ' + escapeHtml(o.issued_by));
-          
-          html += '<div class="document-item">' +
-            '<div class="document-icon"><i class="fas fa-gavel"></i></div>' +
-            '<div class="document-info"><h4>' + escapeHtml(o.title || '') + '</h4>' +
-            '<p>' + subtitle.join(' | ') + '</p></div>' +
-            '<div class="document-actions">' + downloadBtn + deleteBtn + '</div></div>';
-        }
-        html += '</div>';
-        container.innerHTML = html;
-        hideLoading();
-      })
-      .withFailureHandler(function(err) {
-        console.error('Load orders error:', err);
-        hideLoading();
-      })
-      .getAllOrders();
-  }
+  function loadOrders() { if (window.reconOrders) window.reconOrders.load(); else hideLoading(); }
 
-  function showAddOrderModal() {
-    document.getElementById('orderForm').reset();
-    openModal('orderModal');
-  }
+  function showAddOrderModal() { if (window.reconOrders) window.reconOrders.openForm(null); }
 
-  function saveOrder() {
-    var orderData = {
-      title: document.getElementById('orderTitle').value,
-      orderType: document.getElementById('orderType').value,
-      refNumber: document.getElementById('orderRefNumber').value,
-      effectiveDate: document.getElementById('orderEffectiveDate').value,
-      issuedBy: document.getElementById('orderIssuedBy').value,
-      description: document.getElementById('orderDescription').value,
-      fileUrl: document.getElementById('orderFileUrl').value
-    };
-    
-    if (!orderData.title) {
-      showToast('Please enter a title', 'error');
-      return;
-    }
-    
-    showLoading();
-    google.script.run
-      .withSuccessHandler(function(result) {
-        if (result.success) {
-          showToast('Order added successfully', 'success');
-          closeModal('orderModal');
-          loadOrders();
-        } else {
-          showToast(result.message || 'Error adding order', 'error');
-          hideLoading();
-        }
-      })
-      .withFailureHandler(function(err) {
-        showToast('Error: ' + (err.message || err), 'error');
-        hideLoading();
-      })
-      .addOrder(orderData);
-  }
+  function saveOrder() { if (window.reconOrders) window.reconOrders.save(); }
 
   function deleteOrder(orderId) {
     if (!confirm('Delete this order?')) return;
