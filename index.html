@@ -663,6 +663,7 @@
           <!-- Orders Section -->
           <div id="ordersSection" class="resource-section">
             <h3><i class="fas fa-gavel"></i> Orders</h3>
+            <div class="ord-search"><input type="search" id="ordSearch" class="form-control" placeholder="Search orders by title, reference, subject or any words inside the order" autocomplete="off"><span id="ordCount" class="ord-count"></span></div>
             <div id="ordersGrid" class="resources-grid">Loading...</div>
           </div>
           
@@ -1524,11 +1525,19 @@
   <div id="orderModal" class="modal-overlay">
     <div class="modal">
       <div class="modal-header">
-        <h3>Add Order</h3>
+        <h3 id="orderModalTitle">Add Order</h3>
         <button class="modal-close" onclick="closeModal('orderModal')">&times;</button>
       </div>
       <div class="modal-body">
-        <form id="orderForm">
+        <form id="orderForm" onsubmit="return false">
+          <input type="hidden" id="orderEditId">
+          <div class="ord-scan" id="ordScan">
+            <label>Upload the order (PDF or a photo, up to 6 MB)</label>
+            <input type="file" id="orderFile" class="form-control" accept="application/pdf,image/*">
+            <div class="ord-actions"><button type="button" class="btn btn-outline btn-sm" id="ordScanBtn"><i class="fas fa-magic"></i> Read and summarise</button><span id="ordScanMsg" class="ord-msg"></span></div>
+            <div class="ord-bar" style="display:none"><div id="ordBar"></div></div>
+            <small class="muted">The order is read on your own device. The title, reference, date, main subjects and summary are suggested for you to check.</small>
+          </div>
           <div class="form-group"><label>Title *</label><input type="text" id="orderTitle" class="form-control" required></div>
           <div class="form-row">
             <div class="form-group">
@@ -1547,8 +1556,10 @@
             <div class="form-group"><label>Effective Date</label><input type="date" id="orderEffectiveDate" class="form-control"></div>
             <div class="form-group"><label>Issued By</label><input type="text" id="orderIssuedBy" class="form-control"></div>
           </div>
-          <div class="form-group"><label>Description</label><textarea id="orderDescription" class="form-control" rows="3"></textarea></div>
-          <div class="form-group"><label>File URL</label><input type="url" id="orderFileUrl" class="form-control"></div>
+          <div class="form-group"><label>Main subjects <small class="muted">(separate with commas)</small></label><input type="text" id="orderSubjects" class="form-control" placeholder="e.g. Drill Competition, Uniform and Inspection"></div>
+          <div class="form-group"><label>Summary <small class="muted">(what people see before opening the order)</small></label><textarea id="orderSummary" class="form-control" rows="4"></textarea></div>
+          <div class="form-group"><label>Description</label><textarea id="orderDescription" class="form-control" rows="2"></textarea></div>
+          <div class="form-group"><label>File link <small class="muted">(only if you are not uploading the file)</small></label><input type="url" id="orderFileUrl" class="form-control"></div>
         </form>
       </div>
       <div class="modal-footer">
@@ -1775,6 +1786,8 @@
 <script src="js/competitions-mk.js"></script>
 <script src="js/competitions-or.js"></script>
 <script src="js/competitions-dr.js"></script>
+<script src="js/orders-summary.js"></script>
+<script src="js/orders-ocr.js"></script>
 <script src="js/app.js"></script>
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 </body>
