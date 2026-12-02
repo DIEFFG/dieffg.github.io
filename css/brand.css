@@ -105,3 +105,20 @@ a { color: var(--primary); }
 .cp-rec{border:1px solid #d9e2d4;border-radius:8px;padding:10px 12px;margin-bottom:10px}.cp-rec h4{margin:0 0 8px;color:#154b12}.cp-sub{font-weight:normal;font-size:12px;color:#666;margin-left:8px}
 .cp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}.cp-grid label{font-size:12px;display:block}
 .cp-grand{font-size:16px;text-align:right;margin-top:6px}
+
+/* Orders: upload, scan summary, search */
+.ord-search { display:flex; gap:10px; align-items:center; margin:8px 0 12px; }
+.ord-search input { flex:1; }
+.ord-count { color:#666; font-size:13px; white-space:nowrap; }
+.ord-scan { border:1px dashed #1a5c18; border-radius:8px; padding:12px; margin-bottom:14px; background:#f4f9f3; }
+.ord-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+.ord-msg { font-size:13px; } .ord-ok { color:#1a5c18; } .ord-warn { color:#8a5a00; } .ord-bad { color:#b00020; }
+.ord-bar { height:6px; background:#dfe8de; border-radius:3px; overflow:hidden; margin:4px 0 8px; } .ord-bar > div { height:100%; width:0; background:#1a5c18; transition:width .2s; }
+.ord-item .document-info { min-width:0; }
+.ord-sum { margin:6px 0 2px; color:#333; font-size:14px; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.ord-sum.ord-open { display:block; -webkit-line-clamp:unset; }
+.ord-more { background:none; border:0; color:#1a5c18; padding:0; font-size:13px; cursor:pointer; text-decoration:underline; }
+.ord-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.ord-chip { background:#e6f0e5; color:#154b12; border:0; border-radius:12px; padding:3px 10px; font-size:12px; cursor:pointer; }
+.ord-chip:hover { background:#d3e6d1; }
+.ord-snip { margin:6px 0 0; font-size:13px; color:#555; font-style:italic; }
