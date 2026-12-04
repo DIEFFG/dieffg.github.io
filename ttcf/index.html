@@ -83,7 +83,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .time{border-left:4px solid var(--gold);padding-left:26px;display:grid;gap:24px}
 .time b{font:800 2rem 'Barlow Condensed',sans-serif;color:var(--head)}
 details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:700}details p{margin-top:8px;color:var(--mute)}
+summary{cursor:pointer;font-weight:700}details p{margin-top:8px;color:var(--mute);white-space:pre-line}
 form{display:grid;gap:14px;grid-template-columns:1fr 1fr;background:var(--card);padding:28px;border-radius:8px;border:1px solid var(--line)}
 label{font-weight:600;font-size:.95rem;display:block}
 .full{grid-column:1/-1}.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:6px}
@@ -354,11 +354,13 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 </div></div></section>
 
 <section id="faq"><div class="wrap"><span class="eyebrow">Help</span><h2>Frequently asked questions</h2>
+<div id="faqList">
 <details><summary>Who can join as a cadet?</summary><p>Young people in the secondary school system, from age 12.</p></details>
 <details><summary>Does joining commit me to a military career?</summary><p>The Cadet Force is a voluntary youth organisation. Its focus is youth development.</p></details>
 <details><summary>My school has no unit. What can I do?</summary><p>Send an enquiry and choose "My school is not listed". We will advise you on nearby options.</p></details>
 <details><summary>Can adults join?</summary><p>Yes. Adult volunteers manage and train the Force. Send an enquiry as an adult volunteer.</p></details>
-</div></section>
+</div></div>
+</section>
 
 <section id="join" class="alt"><div class="wrap two">
 <form id="form" novalidate>
@@ -404,6 +406,7 @@ let units = B.flatMap(b => b[2].split("|").map((s,i) => ({school:s, platoon:i+1,
 let news = [
 {date:"May 2025",title:"115th Anniversary Parade",body:"Her Excellency the President inspected the parade at Queen's Royal College and presented the Cadet Force Medal to seven adults."},
 {date:"May 2024",title:"114 Years of Excellence",body:"The Force held its Annual Inspection Parade at Skinner Park, San Fernando."}];
+let faqs = null;
 let events = [
 {date:"December 2026",title:"Inter-Platoon Public Speaking Competition",body:"Date and venue to be confirmed."}];
 
@@ -482,7 +485,12 @@ $("#vNext").onclick=()=>openPhoto(at+1);
 $("#vClose").onclick=()=>$("#viewer").close();
 $("#viewer").onclick=e=>{if(e.target===$("#viewer"))$("#viewer").close();};
 $("#viewer").onkeydown=e=>{if(view.length>1&&e.key==="ArrowLeft")openPhoto(at-1);if(view.length>1&&e.key==="ArrowRight")openPhoto(at+1);};
+function drawFaqs(){
+  if(!faqs)return; // the questions written in the page stay until the Sheet sends some
+  $("#faqList").replaceChildren(...faqs.map(f=>{const d=el("details");d.append(el("summary",f.question),el("p",f.answer));return d;}));
+}
 function drawAll(){
+  drawFaqs();
   drawGallery();
   drawTeam();
   $("#bns").replaceChildren(...B.map(b=>{
@@ -521,12 +529,12 @@ async function loadSheet(){
   catch(e){return report(["The web app sent a web page instead of data.","Usually access is not set to Anyone, the script has an error, or the address is wrong."]);}
   if(!d.ok)return report(["The web app replied with an error: "+(d.error||"unknown")]);
   const count=k=>(d[k]||[]).length;
-  if(count("news"))news=d.news; if(count("events"))events=d.events; if(count("units"))units=d.units;
+  if(count("news"))news=d.news; if(count("events"))events=d.events; if(count("faqs"))faqs=d.faqs; if(count("units"))units=d.units;
   if(count("team"))team=d.team; if(count("gallery"))gallery=d.gallery;
   drawAll();
   const lines=["Connected to the web app."];
-  if(!(d.version>=7))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
-  ["news","events","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
+  if(!(d.version>=8))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
+  ["news","events","faqs","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
   report(lines);
 }
 loadSheet();
@@ -619,7 +627,7 @@ if(!calm&&"IntersectionObserver" in window){
     const t=x.target;io.unobserve(t);t.classList.add("in");
     setTimeout(()=>t.classList.remove("reveal","in"),1000);
   }),{rootMargin:"0px 0px -60px 0px"});
-  document.querySelectorAll("section .eyebrow,section h2,.lead,section .grid,.bento,.team,.hist,.sub,.now,.chips,.gallery,.bns,.finder,.time,#eventList,details,#form,.stats .wrap").forEach(n=>{n.classList.add("reveal");io.observe(n);});
+  document.querySelectorAll("section .eyebrow,section h2,.lead,section .grid,.bento,.team,.hist,.sub,.now,.chips,.gallery,.bns,.finder,.time,#eventList,#faqList,#form,.stats .wrap").forEach(n=>{n.classList.add("reveal");io.observe(n);});
 }
 
 // cursor spotlight, tilt cards, magnetic buttons (mouse only)
