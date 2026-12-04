@@ -211,7 +211,9 @@ function drawEvents(){
 }
 function drawNext(){
   if(!has("next"))return;
-  const left=upcoming().filter(e=>e.iso&&!finished(e)),next=left[0];
+  /* on any one day, an event marked All (the whole Force) comes before battalion events, whatever its time */
+  const left=upcoming().filter(e=>e.iso&&!finished(e)),forceWide=e=>[e.battalion,e.activity].some(v=>/^\s*all\s*$/i.test(v||"")),
+    next=left.find(e=>e.iso===left[0].iso&&forceWide(e))||left[0];
   $("#next").hidden=!next;
   let more=$("#nMore");
   if(!more){more=el("a");more.id="nMore";$("#nWhen").after(more);}
