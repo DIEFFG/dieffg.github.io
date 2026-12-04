@@ -171,7 +171,7 @@ const todayIso=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Port_of_Sp
 const utc=iso=>{const [y,m,d]=iso.split("-").map(Number);return Date.UTC(y,m-1,d);};
 const longDate=iso=>new Date(utc(iso)).toLocaleDateString("en-GB",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"});
 function clock(text){
-  const m=/(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m/i.exec(text||"")||/\b(\d{1,2}):(\d{2})/.exec(text||"");
+  const m=/(\d{1,2})(?:[:.]?(\d{2}))?\s*([ap])\.?\s*m\b/i.exec(text||"")||/\b(\d{1,2})[:.](\d{2})(?!\d)/.exec(text||"")||/\b(\d{1,2})(\d{2})(?!\d)/.exec(text||"");
   if(!m)return null;
   let h=+m[1];const min=+(m[2]||0);
   if(m[3])h=h%12+(m[3].toLowerCase()==="p"?12:0);
