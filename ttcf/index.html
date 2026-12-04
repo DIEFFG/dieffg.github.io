@@ -225,6 +225,17 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 .hist span{display:flex;align-items:center;gap:10px}
 .hist span:before{content:"";flex:none;width:32px;height:32px;background:var(--crest) center/contain no-repeat}
 .hist li{align-items:center;padding:8px 0}
+.gsub{margin:0 0 16px;font-size:1.5rem}.highlights{margin-bottom:40px}
+.highlights .shot:only-child{grid-column:1/-1}
+.gallery.albums{grid-auto-rows:290px}.gallery.albums .shot:first-child{grid-column:auto;grid-row:auto}
+#albumBar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:22px}
+#albumBar[hidden],#chips[hidden]{display:none}
+#albumBar div{margin-right:auto}#albumBar h3{font-size:1.6rem;margin:0}#albumBar span{color:var(--mute)}
+#albumBar button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
+#albumBar button:hover{border-color:var(--gold)}
+.removal{margin-top:20px;color:var(--mute)}.removal a{color:inherit;text-decoration:underline}
+#viewer .bar a{color:#cfe3d7;font-size:.9rem;text-decoration:underline}
+#gallery{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -324,7 +335,11 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 </div></div></section>
 
 <section id="gallery"><div class="wrap"><span class="eyebrow">Gallery</span><h2>Cadets in action</h2><p class="lead">Moments from training, competitions, camps and parades.</p>
-<div class="chips" id="chips" role="group" aria-label="Filter photos"></div><div class="gallery" id="shots"></div></div></section>
+<div id="featured" hidden><h3 class="gsub">Highlights</h3><div class="gallery highlights" id="best"></div><h3 class="gsub">Albums</h3></div>
+<div class="chips" id="chips" role="group" aria-label="Filter albums"></div>
+<div id="albumBar" hidden><button type="button" id="aBack">Back to all albums</button><div><h3 id="aTitle"></h3><span id="aMeta"></span></div><button type="button" id="aCopy">Copy album link</button></div>
+<div class="gallery albums" id="shots"></div>
+<p class="removal">Want a photo taken down? <a id="removal" href="mailto:ttcfpublicaffairs@mns.gov.tt">Request photo removal</a></p></div></section>
 
 <section id="news"><div class="wrap two">
 <div><span class="eyebrow">Latest</span><h2>News</h2><div class="grid" id="newsList"></div></div>
@@ -366,7 +381,7 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 </div></section>
 </main>
 <button id="top" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
-<dialog id="viewer" aria-labelledby="vTitle"><img id="vImg" alt=""><div class="bar"><div><strong id="vTitle"></strong><br><span id="vText"></span></div><button type="button" id="vPrev" aria-label="Previous photo">←</button><button type="button" id="vNext" aria-label="Next photo">→</button><button type="button" id="vClose">Close</button></div></dialog>
+<dialog id="viewer" aria-labelledby="vTitle"><img id="vImg" alt=""><div class="bar"><div><strong id="vTitle"></strong><br><span id="vText"></span></div><a id="vRemove" href="mailto:ttcfpublicaffairs@mns.gov.tt">Request removal</a><button type="button" id="vPrev" aria-label="Previous photo">←</button><button type="button" id="vNext" aria-label="Next photo">→</button><button type="button" id="vClose">Close</button></div></dialog>
 <footer id="contact"><div class="wrap"><div class="grid">
 <div><h4>Trinidad and Tobago Cadet Force</h4><p>God &amp; Country</p></div>
 <div><h4>Regimental Headquarters</h4><p>68 Abercromby Street<br>Port of Spain<br>(868) 627-5884</p><a href="mailto:ttcfpublicaffairs@mns.gov.tt" style="overflow-wrap:anywhere">ttcfpublicaffairs@mns.gov.tt</a></div>
@@ -432,38 +447,93 @@ function drawTeam(){
     who.append(av,d); c.append(who,el("p",m.bio)); return c;
   }));
 }
-let album="All",view=[],at=0;
-function drawGallery(){
-  const cats=["All",...new Set(gallery.map(g=>g.category).filter(Boolean))];
-  if(!cats.includes(album))album="All";
-  $("#chips").replaceChildren(...cats.map(c=>{
-    const b=el("button",c);b.type="button";b.setAttribute("aria-pressed",c===album);
-    b.onclick=()=>{album=c;drawGallery();[...$("#chips").children].find(x=>x.textContent===c).focus();};return b;
-  }));
-  const list=gallery.filter(g=>album==="All"||g.category===album);
-  view=list.filter(g=>g.image);
-  $("#shots").replaceChildren(...list.map(g=>{
-    const b=el("button",null,"shot"),info=el("span",null,"info"),mark=el("span","Photo coming soon","mark");
-    b.type="button";b.append(mark);
-    if(g.category)info.append(el("span",g.category,"tag"));
-    info.append(el("b",g.title));
-    const line=[g.date,g.caption].filter(Boolean).join(" · ");
-    if(line)info.append(el("small",line));
-    if(g.image){
-      const img=el("img");img.alt=g.title;img.loading="lazy";img.referrerPolicy="no-referrer";
-      img.onerror=()=>{img.remove();mark.textContent="Photo unavailable";b.disabled=true;};
-      img.src=g.image;mark.textContent="";b.append(img);b.onclick=()=>openPhoto(view.indexOf(g));
-    }else b.disabled=true;
-    b.append(info);return b;
-  }));
+let cat="All",view=[],at=0;
+const MAIL="ttcfpublicaffairs@mns.gov.tt";
+const thumb=(url,w)=>url.replace(/(drive\.google\.com\/thumbnail\?id=[^&]+&sz=)w\d+/,"$1w"+w);
+const removal=text=>"mailto:"+MAIL+"?subject="+encodeURIComponent("Photo removal request")+"&body="+encodeURIComponent(text);
+/* Photos that share a title form one album. The Sheet sends the newest first. */
+function albumsOf(photos){
+  const found=new Map();
+  photos.forEach(g=>{
+    const key=g.title.trim().toLowerCase();
+    if(!found.has(key))found.set(key,{id:key.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||key,title:g.title.trim(),all:[]});
+    found.get(key).all.push(g);
+  });
+  return [...found.values()].map(a=>{
+    const photos=a.all.filter(g=>g.image);
+    return {...a,photos,cover:photos.find(g=>g.featured)||photos[0],date:(a.all.find(g=>g.date)||{}).date||"",cats:[...new Set(a.all.map(g=>g.category).filter(Boolean))]};
+  });
 }
-function openPhoto(i){
+const counted=n=>n+(n===1?" photo":" photos");
+function shot({image,width,tag,title,line,alt,open}){
+  const b=el("button",null,"shot"),info=el("span",null,"info"),mark=el("span","Photo coming soon","mark");
+  b.type="button";b.append(mark);
+  if(tag)info.append(el("span",tag,"tag"));
+  if(title)info.append(el("b",title));
+  if(line)info.append(el("small",line));
+  if(image){
+    const img=el("img");img.alt=alt;img.loading="lazy";img.referrerPolicy="no-referrer";
+    img.onerror=()=>{img.remove();mark.textContent="Photo unavailable";};
+    img.src=thumb(image,width);mark.textContent="";b.append(img);b.onclick=open;
+  }else b.disabled=true;
+  if(info.childNodes.length)b.append(info);
+  return b;
+}
+const openId=()=>{if(!location.hash.startsWith("#album="))return "";try{return decodeURIComponent(location.hash.slice(7));}catch(e){return "";}};
+function go(hash){
+  history.pushState(null,"",hash);drawGallery();
+  $("#gallery").scrollIntoView();
+}
+let jumped=false;
+function drawGallery(){
+  const albums=albumsOf(gallery),current=albums.find(a=>a.id===openId()&&a.photos.length);
+  const best=gallery.filter(g=>g.featured&&g.image).slice(0,6);
+  $("#featured").hidden=!!current||!best.length;
+  $("#best").replaceChildren(...best.map((g,i)=>shot({image:g.image,width:i?600:1000,title:g.title,line:g.caption,alt:g.caption||g.title,open:()=>openPhoto(i,best)})));
+  $("#chips").hidden=!!current;$("#albumBar").hidden=!current;
+  $("#shots").classList.toggle("albums",!current);
+  if(current){
+    $("#aTitle").textContent=current.title;
+    $("#aMeta").textContent=[current.date,counted(current.photos.length)].filter(Boolean).join(", ");
+    $("#aCopy").textContent="Copy album link";
+    $("#shots").replaceChildren(...current.photos.map((g,i)=>shot({image:g.image,width:600,line:g.caption,alt:g.caption||current.title+", photo "+(i+1),open:()=>openPhoto(i,current.photos)})));
+    if(!jumped){jumped=true;setTimeout(()=>$("#gallery").scrollIntoView(),400);}
+    return;
+  }
+  const cats=["All",...new Set(albums.flatMap(a=>a.cats))];
+  if(!cats.includes(cat))cat="All";
+  $("#chips").replaceChildren(...cats.map(c=>{
+    const b=el("button",c);b.type="button";b.setAttribute("aria-pressed",c===cat);
+    b.onclick=()=>{cat=c;drawGallery();[...$("#chips").children].find(x=>x.textContent===c).focus();};return b;
+  }));
+  $("#shots").replaceChildren(...albums.filter(a=>cat==="All"||a.cats.includes(cat)).map(a=>shot({
+    image:a.cover&&a.cover.image,width:600,tag:a.cats[0],title:a.title,alt:"",
+    line:[a.date,a.photos.length?counted(a.photos.length):""].filter(Boolean).join(", "),
+    open:()=>{jumped=true;go("#album="+encodeURIComponent(a.id));$("#aBack").focus({preventScroll:true});}})));
+}
+$("#aBack").onclick=()=>go("#gallery");
+$("#aCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(location.href);$("#aCopy").textContent="Link copied";}
+  catch(e){$("#aCopy").textContent="Copy it from the address bar";}
+};
+addEventListener("popstate",drawGallery);addEventListener("hashchange",drawGallery);
+function openPhoto(i,list){
+  if(list)view=list;
   at=(i+view.length)%view.length;const g=view[at],v=$("#viewer");
-  $("#vImg").referrerPolicy="no-referrer";$("#vImg").src=g.image;$("#vImg").alt=g.title;
-  $("#vTitle").textContent=g.title;$("#vText").textContent=[g.category,g.date,g.caption].filter(Boolean).join(" · ");
+  $("#vImg").referrerPolicy="no-referrer";$("#vImg").src=g.image;$("#vImg").alt=g.caption||g.title;
+  $("#vTitle").textContent=g.title;$("#vText").textContent=[g.category,g.date,g.caption,view.length>1?(at+1)+" of "+view.length:""].filter(Boolean).join(" · ");
+  $("#vRemove").href=removal("Please remove this photo.\nAlbum: "+g.title+"\nPhoto: "+g.image+"\n\nReason (optional):");
   $("#vPrev").hidden=$("#vNext").hidden=view.length<2;
   if(!v.open)v.showModal();
 }
+let touch=null;
+$("#viewer").addEventListener("touchstart",e=>{touch=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+$("#viewer").addEventListener("touchend",e=>{
+  if(!touch||view.length<2)return;
+  const x=e.changedTouches[0].clientX-touch[0],y=e.changedTouches[0].clientY-touch[1];touch=null;
+  if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y))openPhoto(at+(x<0?1:-1));
+},{passive:true});
+$("#removal").href=removal("Please remove a photo from the website.\nAlbum:\nDescribe the photo:\n");
 $("#vPrev").onclick=()=>openPhoto(at-1);
 $("#vNext").onclick=()=>openPhoto(at+1);
 $("#vClose").onclick=()=>$("#viewer").close();
@@ -518,7 +588,7 @@ async function loadSheet(){
   if(count("team"))team=d.team; if(count("gallery"))gallery=d.gallery;
   drawAll();
   const lines=["Connected to the web app."];
-  if(!(d.version>=8))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
+  if(!(d.version>=9))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
   ["news","events","faqs","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
   report(lines);
 }
