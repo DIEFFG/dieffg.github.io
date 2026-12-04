@@ -1,3 +1,4 @@
+{const n=document.getElementById("nav"),a=document.createElement("a");a.href="index.html";a.textContent="Home";if(document.body.dataset.page==="index"){a.className="active";a.setAttribute("aria-current","page")}n.prepend(a)}
 
 /* Paste your Apps Script web app URL (ending in /exec) between the quotes. */
 const API_URL = "https://script.google.com/macros/s/AKfycbxf_o2IgG95J1dbsCg0mMjsfE3E6zgbNK1Yb1YDwhPOiya2bZq5f77nel37MOz5jcbY/exec";
