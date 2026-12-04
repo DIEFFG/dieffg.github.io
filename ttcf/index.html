@@ -174,33 +174,14 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 .bn em,.menu em{font-style:normal;font:700 .85rem 'Barlow Condensed','Arial Narrow',sans-serif;background:var(--gold);color:#1b1500;padding:1px 7px;border-radius:4px;white-space:nowrap;margin-left:3px}
 .menu em{margin-left:6px}
 @media(min-width:1281px){.menu.cols{min-width:540px}}
-#history{background:radial-gradient(ellipse at 50% 0,#00603c,#00361f 40%,#001a10);color:#fff}
-#history h2,#history .sub{color:#fff}#history .eyebrow{color:var(--gold)}#history .lead{color:#cfe3d7}
-.sub{margin-bottom:34px;text-transform:uppercase;display:flex;align-items:center;gap:18px}
-.sub:before,.sub:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}.sub:after{scale:-1 1}
-.hist{list-style:none;display:grid;gap:42px 18px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));counter-reset:term}
-.hist li{counter-increment:term;display:flex;flex-direction:column;align-items:center;text-align:center;--rib:linear-gradient(90deg,#00804f 0 30%,#e2b23c 30% 42%,#fff 42% 58%,#e2b23c 58% 70%,#00804f 70%)}
-.hist .col{--rib:linear-gradient(90deg,#e2b23c 0 20%,#00804f 20% 40%,#f6e27a 40% 60%,#00804f 60% 80%,#e2b23c 80%)}
-.hist .maj{--rib:linear-gradient(90deg,#fff 0 22%,#00804f 22% 78%,#fff 78%)}
-.hist .cpt{--rib:linear-gradient(90deg,#00804f 0 40%,#fff 40% 60%,#00804f 60%)}
-.medal{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
-.medal:before{content:"";width:58px;height:62px;background:var(--rib);clip-path:polygon(0 0,100% 0,100% 74%,50% 100%,0 74%);border-top:6px solid var(--gold)}
-.medal b{position:relative;margin-top:-8px;width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#2b1d00;
- background:radial-gradient(circle,#f9ea9a 0 53%,#9c7020 54% 57%,transparent 58%),conic-gradient(from 20deg,#8f6118,#fbed8f,#b98a2b,#fff3ae,#8f6118,#f3d969,#a87822,#fbed8f,#8f6118);
- box-shadow:0 14px 24px #0008,inset 0 0 0 2px #fff5}
-.medal b:before{content:"★";font-size:.7rem;line-height:1}
-.medal b:after{content:"No. " counter(term);font:700 .68rem 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em}
-.medal i{font:800 1.35rem/1 'Barlow Condensed','Arial Narrow',sans-serif;font-style:normal}
-.medal i+i{border-top:1px solid #8f6118;margin-top:2px;padding-top:2px}
-.hist li>span{margin-top:14px;width:100%;padding:10px 8px;border:1px solid #e2b23c88;outline:1px solid #e2b23c33;outline-offset:3px;border-radius:3px;background:#001a10aa;font:700 1.2rem/1.15 Georgia,'Times New Roman',serif;transition:background .25s,border-color .25s}
-.hist li>span small{display:block;color:var(--gold2);font:600 .8rem 'Source Sans 3',sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
-.hist li:hover .medal{animation:swing 1.1s ease-in-out}
-.hist li:hover>span{background:#00603c;border-color:var(--gold2)}
-@keyframes swing{20%{rotate:9deg}40%{rotate:-6deg}60%{rotate:3deg}80%{rotate:-1deg}}
-@media(prefers-reduced-motion:reduce){.hist li:hover .medal{animation:none}}
-@media(max-width:420px){.hist{grid-template-columns:1fr 1fr;gap:34px 14px}}
-.now{margin-top:48px;padding:20px;text-align:center;border:2px solid var(--gold);border-radius:6px;outline:1px solid #e2b23c55;outline-offset:5px;background:#001a10}
-.now strong{margin-left:8px;font:700 1.25rem Georgia,serif}
+.sub{margin-bottom:12px}
+.hist{list-style:none;columns:2;column-gap:48px}
+.hist li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.hist b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.now{margin-top:26px;padding-top:18px;border-top:3px solid var(--gold)}
+.now strong{margin-left:8px}
+@media(max-width:760px){.hist{columns:1}}
+@media(max-width:420px){.hist li{grid-template-columns:98px minmax(0,1fr);gap:12px}}
 .checkbox{position:fixed;left:16px;bottom:16px;z-index:60;max-width:min(430px,92vw);background:#fff;color:#12231a;border:3px solid var(--gold);border-radius:10px;padding:16px 18px;box-shadow:0 12px 40px #0008}
 @media print{.reveal{opacity:1;translate:none}#top{display:none}}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
@@ -241,6 +222,9 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 @media(max-width:480px){.act{grid-template-columns:76px minmax(0,1fr);column-gap:16px;padding-right:16px}.act svg{padding:0 17px}.act h3{font-size:1.2rem}}
 .event .when{margin:2px 0}
 .event .when strong{font-weight:700}
+.hist span{display:flex;align-items:center;gap:10px}
+.hist span:before{content:"";flex:none;width:32px;height:32px;background:var(--crest) center/contain no-repeat}
+.hist li{align-items:center;padding:8px 0}
 </style>
 </head>
 <body>
@@ -283,40 +267,40 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 
 <section id="leadership"><div class="wrap"><span class="eyebrow">Leadership</span><h2>Force Headquarters</h2><p class="lead">The adult volunteers who lead, train and support our cadets.</p><div class="team" id="team"></div></div></section>
 
-<section id="history"><div class="wrap"><span class="eyebrow">Since 1910</span><h2>Our History</h2>
+<section id="history" class="alt"><div class="wrap"><span class="eyebrow">Since 1910</span><h2>Our History</h2>
 <p class="lead">The Trinidad and Tobago Cadet Force was established on 1 May 1910. We honour the officers who have led it.</p>
 <h3 class="sub">Past Commandants</h3>
 <ol class="hist">
-<li class="ltc"><div class="medal"><b aria-label="1910 to 1911"><i>1910</i><i>1911</i></b></div><span><small>Lt. Col.</small>R. Johnstone</span></li>
-<li class="cpt"><div class="medal"><b aria-label="1911 to 1912"><i>1911</i><i>1912</i></b></div><span><small>Captain</small>H. Hooten</span></li>
-<li class="maj"><div class="medal"><b aria-label="1912"><i>1912</i></b></div><span><small>Major</small>A. Boodan-Whettam</span></li>
-<li class="cpt"><div class="medal"><b aria-label="1912 to 1913"><i>1912</i><i>1913</i></b></div><span><small>Captain</small>G. May</span></li>
-<li class="cpt"><div class="medal"><b aria-label="1913 to 1914"><i>1913</i><i>1914</i></b></div><span><small>Captain</small>C. Boyle</span></li>
-<li class="maj"><div class="medal"><b aria-label="1914 to 1916"><i>1914</i><i>1916</i></b></div><span><small>Major</small>A. Baker</span></li>
-<li class="maj"><div class="medal"><b aria-label="1916 to 1920"><i>1916</i><i>1920</i></b></div><span><small>Major</small>H. De Pass</span></li>
-<li class="maj"><div class="medal"><b aria-label="1920 to 1924"><i>1920</i><i>1924</i></b></div><span><small>Major</small>J. Lucie-Smith</span></li>
-<li class="maj"><div class="medal"><b aria-label="1924"><i>1924</i></b></div><span><small>Major</small>W. Harragin</span></li>
-<li class="maj"><div class="medal"><b aria-label="1924 to 1937"><i>1924</i><i>1937</i></b></div><span><small>Major</small>W. Knaggs</span></li>
-<li class="maj"><div class="medal"><b aria-label="1937 to 1943"><i>1937</i><i>1943</i></b></div><span><small>Major</small>C. Deacon</span></li>
-<li class="maj"><div class="medal"><b aria-label="1943"><i>1943</i></b></div><span><small>Major</small>R. Morrison</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1943 to 1944"><i>1943</i><i>1944</i></b></div><span><small>Lt. Col.</small>G. Alston</span></li>
-<li class="maj"><div class="medal"><b aria-label="1944 to 1945"><i>1944</i><i>1945</i></b></div><span><small>Major</small>R. Mc Clung</span></li>
-<li class="maj"><div class="medal"><b aria-label="1945 to 1946"><i>1945</i><i>1946</i></b></div><span><small>Major</small>A. Wilson</span></li>
-<li class="maj"><div class="medal"><b aria-label="1946 to 1947"><i>1946</i><i>1947</i></b></div><span><small>Major</small>W. Horner</span></li>
-<li class="maj"><div class="medal"><b aria-label="1947 to 1949"><i>1947</i><i>1949</i></b></div><span><small>Major</small>B. Costelloe</span></li>
-<li class="maj"><div class="medal"><b aria-label="1949 to 1953"><i>1949</i><i>1953</i></b></div><span><small>Major</small>A. Wilson</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1953 to 1967"><i>1953</i><i>1967</i></b></div><span><small>Lt. Col.</small>K. Gittens</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1967 to 1971"><i>1967</i><i>1971</i></b></div><span><small>Lt. Col.</small>W. Henry</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1971 to 1977"><i>1971</i><i>1977</i></b></div><span><small>Lt. Col.</small>S. Rodriguez</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1977 to 1986"><i>1977</i><i>1986</i></b></div><span><small>Lt. Col.</small>H. Walke</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1986 to 1988"><i>1986</i><i>1988</i></b></div><span><small>Lt. Col.</small>O. Baptiste</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1988 to 1992"><i>1988</i><i>1992</i></b></div><span><small>Lt. Col.</small>E. Blackett</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1992 to 1998"><i>1992</i><i>1998</i></b></div><span><small>Lt. Col.</small>G. Sebro</span></li>
-<li class="ltc"><div class="medal"><b aria-label="1998 to 2001"><i>1998</i><i>2001</i></b></div><span><small>Lt. Col.</small>Z. Crepin</span></li>
-<li class="col"><div class="medal"><b aria-label="2001 to 2010"><i>2001</i><i>2010</i></b></div><span><small>Col.</small>E. Isaac</span></li>
-<li class="col"><div class="medal"><b aria-label="2010 to 2013"><i>2010</i><i>2013</i></b></div><span><small>Col.</small>P. Taylor</span></li>
-<li class="col"><div class="medal"><b aria-label="2013 to 2018"><i>2013</i><i>2018</i></b></div><span><small>Col.</small>E. Robinson</span></li>
-<li class="col"><div class="medal"><b aria-label="2018 to 2024"><i>2018</i><i>2024</i></b></div><span><small>Col.</small>R. York</span></li>
+<li><b>1910–1911</b><span>Lt. Col. R. Johnstone</span></li>
+<li><b>1911–1912</b><span>Captain H. Hooten</span></li>
+<li><b>1912</b><span>Major A. Boodan-Whettam</span></li>
+<li><b>1912–1913</b><span>Captain G. May</span></li>
+<li><b>1913–1914</b><span>Captain C. Boyle</span></li>
+<li><b>1914–1916</b><span>Major A. Baker</span></li>
+<li><b>1916–1920</b><span>Major H. De Pass</span></li>
+<li><b>1920–1924</b><span>Major J. Lucie-Smith</span></li>
+<li><b>1924</b><span>Major W. Harragin</span></li>
+<li><b>1924–1937</b><span>Major W. Knaggs</span></li>
+<li><b>1937–1943</b><span>Major C. Deacon</span></li>
+<li><b>1943</b><span>Major R. Morrison</span></li>
+<li><b>1943–1944</b><span>Lt. Col. G. Alston</span></li>
+<li><b>1944–1945</b><span>Major R. Mc Clung</span></li>
+<li><b>1945–1946</b><span>Major A. Wilson</span></li>
+<li><b>1946–1947</b><span>Major W. Horner</span></li>
+<li><b>1947–1949</b><span>Major B. Costelloe</span></li>
+<li><b>1949–1953</b><span>Major A. Wilson</span></li>
+<li><b>1953–1967</b><span>Lt. Col. K. Gittens</span></li>
+<li><b>1967–1971</b><span>Lt. Col. W. Henry</span></li>
+<li><b>1971–1977</b><span>Lt. Col. S. Rodriguez</span></li>
+<li><b>1977–1986</b><span>Lt. Col. H. Walke</span></li>
+<li><b>1986–1988</b><span>Lt. Col. O. Baptiste</span></li>
+<li><b>1988–1992</b><span>Lt. Col. E. Blackett</span></li>
+<li><b>1992–1998</b><span>Lt. Col. G. Sebro</span></li>
+<li><b>1998–2001</b><span>Lt. Col. Z. Crepin</span></li>
+<li><b>2001–2010</b><span>Col. E. Isaac</span></li>
+<li><b>2010–2013</b><span>Col. P. Taylor</span></li>
+<li><b>2013–2018</b><span>Col. E. Robinson</span></li>
+<li><b>2018–2024</b><span>Col. R. York</span></li>
 </ol>
 <p class="now"><span class="tag">December 2024 to present</span> <strong>Lt. Col. M. Hart</strong>, Acting Deputy Commandant</p>
 </div></section>
@@ -485,6 +469,7 @@ $("#vNext").onclick=()=>openPhoto(at+1);
 $("#vClose").onclick=()=>$("#viewer").close();
 $("#viewer").onclick=e=>{if(e.target===$("#viewer"))$("#viewer").close();};
 $("#viewer").onkeydown=e=>{if(view.length>1&&e.key==="ArrowLeft")openPhoto(at-1);if(view.length>1&&e.key==="ArrowRight")openPhoto(at+1);};
+document.querySelector(".hist").style.setProperty("--crest",`url("${document.querySelector("header img").src}")`);
 function drawFaqs(){
   if(!faqs)return; // the questions written in the page stay until the Sheet sends some
   $("#faqList").replaceChildren(...faqs.map(f=>{const d=el("details");d.append(el("summary",f.question),el("p",f.answer));return d;}));
