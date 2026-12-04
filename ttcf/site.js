@@ -318,7 +318,6 @@ function drawAll(){
     card.append(d);
     return card;
   }));
-  if(one){const all=el("a","← Show all battalions","allbn");all.href="battalions.html#units";$("#bns").prepend(all);}
   }
   if(has("school")){
     const sel=$("#school"),keep=sel.value;
