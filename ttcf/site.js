@@ -43,6 +43,12 @@ const to = id => HOME[id] ? HOME[id]+".html#"+id : "#"+id;
 const el = (t,txt,c) => { const e=document.createElement(t); if(txt!=null)e.textContent=txt; if(c)e.className=c; return e; };
 let picked = ASK.get("bn") || "";
 let wanted = ASK.get("school") || "";
+function choose(code){
+  picked=code;$("#q").value="";
+  history.pushState(null,"",location.pathname+(code?"?bn="+code:"")+"#units");
+  drawAll();
+}
+if(has("bns"))addEventListener("popstate",()=>{picked=new URLSearchParams(location.search).get("bn")||"";drawAll();});
 function drawUnits(){
   if(!has("results"))return;
   const q=$("#q").value.trim().toLowerCase();
@@ -294,15 +300,23 @@ function drawAll(){
   drawFaqs();
   drawGallery();
   drawTeam();
-  if(has("bns"))$("#bns").replaceChildren(...B.map(b=>{
+  if(has("bns")){
+  const one=B.find(b=>b[0]===picked);
+  if(!one)picked="";
+  $("#units h1").textContent=one?one[1]+" "+one[0]:"Our battalions";
+  $("#units .lead").textContent=one?"Schools in this battalion. Search below to find yours.":"Choose a battalion, or search for your school.";
+  $("#units").classList.toggle("one",!!one);
+  $("#bns").replaceChildren(...B.filter(b=>!one||b===one).map(b=>{
     const btn=el("button",null,"bn"),d=el("span"),n=units.filter(u=>u.code===b[0]).length;
     btn.type="button"; btn.setAttribute("aria-pressed",picked===b[0]);
     const title=el("b",b[1]+" ");title.append(el("em",b[0]));
     d.append(title,el("small",n+" school platoons"));
     btn.append(d);
-    btn.onclick=()=>{picked=picked===b[0]?"":b[0];drawAll();};
+    if(!one)btn.onclick=()=>choose(b[0]);
     return btn;
   }));
+  if(one){const all=el("button","← Show all battalions","allbn");all.type="button";all.onclick=()=>choose("");$("#bns").prepend(all);}
+  }
   if(has("school")){
     const sel=$("#school"),keep=sel.value;
     sel.replaceChildren(new Option("Select (optional)",""),new Option("My school is not listed"),...[...new Set(units.map(u=>u.school))].sort().map(s=>new Option(s)));
