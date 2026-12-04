@@ -7,8 +7,8 @@
 <meta name="description" content="Cadet Force news, upcoming events and the event calendar.">
 <meta name="theme-color" content="#00361f">
 <link rel="icon" href="crest.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{var t=localStorage.getItem("ttcf-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="news">
@@ -21,14 +21,16 @@
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="m2">Battalions<span aria-hidden="true">▾</span></button><div class="menu cols" id="m2"><a href="battalions.html?bn=1TTCF#units" data-bn="1TTCF">First Battalion <em>1TTCF</em></a><a href="battalions.html?bn=2TTCF#units" data-bn="2TTCF">Second Battalion <em>2TTCF</em></a><a href="battalions.html?bn=3TTCF#units" data-bn="3TTCF">Third Battalion <em>3TTCF</em></a><a href="battalions.html?bn=4TTCF#units" data-bn="4TTCF">Fourth Battalion <em>4TTCF</em></a><a href="battalions.html?bn=5TTCF#units" data-bn="5TTCF">Fifth Battalion <em>5TTCF</em></a><a href="battalions.html?bn=6TTCF#units" data-bn="6TTCF">Sixth Battalion <em>6TTCF</em></a><a href="battalions.html?bn=7TTCF#units" data-bn="7TTCF">Seventh Battalion <em>7TTCF</em></a><a href="battalions.html?bn=SSB#units" data-bn="SSB">Service Support Battalion <em>SSB</em></a></div></div>
 <a href="activities.html">Activities</a><a href="gallery.html">Gallery</a><div class="drop active"><button type="button" aria-expanded="false" aria-controls="m4">News<span aria-hidden="true">▾</span></button><div class="menu" id="m4"><a href="#news">News &amp; Events</a><a href="#calendar">Event Calendar</a><a href="activities.html#standings" data-for="standings" hidden>Competition Results</a></div></div>
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="m3">Get Involved<span aria-hidden="true">▾</span></button><div class="menu" id="m3"><a href="join.html?type=Cadet#join" data-type="Cadet">Be a Cadet</a><a href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer">Volunteer</a><a href="join.html#parents">Parents &amp; Guardians</a><a href="join.html#downloads" data-for="downloads" hidden>Downloads</a></div></div>
-<a class="btn" href="join.html">Join Us</a></nav>
+<a class="btn mob find" href="battalions.html#units">Find a Battalion</a><a class="btn mob" href="join.html">Join Us</a></nav>
 <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
 <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="cta"><a class="find" href="battalions.html#units">Find a Battalion</a><a class="join" href="join.html">Join Us</a></div>
 </div><div id="progress"></div></header>
 <main id="main">
 <div id="notices" role="region" aria-label="Announcements"></div>
+<div class="pagehead"><div class="wrap"><span class="eyebrow">What is happening across the Force</span><h1 class="shout">News and events</h1></div></div>
 <section id="news"><div class="wrap two">
-<div><span class="eyebrow">Latest</span><h1 class="page">News</h1><div class="grid" id="newsList"></div></div>
+<div><span class="eyebrow">Latest</span><h2 class="first">News</h2><div class="grid" id="newsList"></div></div>
 <div><span class="eyebrow">Diary</span><h2>Events</h2><div id="eventList"></div></div>
 </div></section>
 <section id="calendar" class="alt"><div class="wrap"><span class="eyebrow">Diary</span><h2>Event calendar</h2>
@@ -37,12 +39,12 @@
 <div class="calwrap"><div id="cGrid"></div><div id="cList"></div></div></div></section>
 </main>
 <button id="top" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
-<footer id="contact"><div class="wrap"><div class="grid">
-<div><h4>Trinidad and Tobago Cadet Force</h4><p>God &amp; Country</p></div>
-<div><h4>Regimental Headquarters</h4><p>68 Abercromby Street<br>Port of Spain<br>(868) 627-5884</p><a href="mailto:ttcfpublicaffairs@mns.gov.tt" style="overflow-wrap:anywhere">ttcfpublicaffairs@mns.gov.tt</a></div>
-<div><h4>Quick links</h4><a href="battalions.html#units">Find a Unit</a><a href="join.html#join">Join Us</a><a href="join.html#faq">FAQs</a></div>
-<div><h4>Follow us</h4><div class="social"><a href="https://www.tiktok.com/@ttcadets" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@ttcf" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ttcadets" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/14v4tsso764/" target="_blank" rel="noopener">Facebook</a></div></div>
-</div><p style="margin-top:30px;font-size:.85rem">© <span id="yr"></span> Trinidad and Tobago Cadet Force</p></div></footer>
-<script src="site.js?v=1"></script>
+<footer id="contact"><div class="wrap cols">
+<div class="who-foot"><img src="crest.png" alt=""><b>Trinidad and Tobago<br>Cadet Force</b><div class="social"><a href="https://www.tiktok.com/@ttcadets" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@ttcf" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ttcadets" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/14v4tsso764/" target="_blank" rel="noopener">Facebook</a></div></div>
+<div><h4>Contact and support</h4><p>Regimental Headquarters<br>68 Abercromby Street<br>Port of Spain</p><p>(868) 627-5884</p><a href="mailto:ttcfpublicaffairs@mns.gov.tt">ttcfpublicaffairs@mns.gov.tt</a></div>
+<div><h4>Quick links</h4><a href="battalions.html#units">Find a battalion</a><a href="join.html#join">Join us</a><a href="join.html#faq">FAQs</a><a href="join.html#downloads" data-for="downloads" hidden>Downloads</a><a href="https://dieffg.github.io/" target="_blank" rel="noopener">Portal login</a></div>
+<div><h4>Explore the Force</h4><a href="about.html#about">About us</a><a href="about.html#history">Our history</a><a href="activities.html">Activities</a><a href="gallery.html">Gallery</a><a href="news.html">News and events</a></div>
+</div><div class="legal"><div class="wrap">© <span id="yr"></span> Trinidad and Tobago Cadet Force. God and Country.</div></div></footer>
+<script src="site.js?v=3"></script>
 </body>
 </html>

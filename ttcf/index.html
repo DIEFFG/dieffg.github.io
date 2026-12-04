@@ -7,8 +7,8 @@
 <meta name="description" content="Official website of the Trinidad and Tobago Cadet Force. God and Country.">
 <meta name="theme-color" content="#00361f">
 <link rel="icon" href="crest.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 <script>try{var t=localStorage.getItem("ttcf-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>/* old one-page links still work */
 (function(){var P={"about": "about", "leadership": "about", "history": "about", "units": "battalions", "activities": "activities", "standings": "activities", "gallery": "gallery", "news": "news", "calendar": "news", "join": "join", "parents": "join", "downloads": "join", "faq": "join"},h=location.hash,x=h.slice(1),p=h.indexOf("#album=")===0?"gallery":P[x];if(p)location.replace(p+".html"+location.search+h)})();</script>
@@ -23,39 +23,54 @@
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="m2">Battalions<span aria-hidden="true">▾</span></button><div class="menu cols" id="m2"><a href="battalions.html?bn=1TTCF#units" data-bn="1TTCF">First Battalion <em>1TTCF</em></a><a href="battalions.html?bn=2TTCF#units" data-bn="2TTCF">Second Battalion <em>2TTCF</em></a><a href="battalions.html?bn=3TTCF#units" data-bn="3TTCF">Third Battalion <em>3TTCF</em></a><a href="battalions.html?bn=4TTCF#units" data-bn="4TTCF">Fourth Battalion <em>4TTCF</em></a><a href="battalions.html?bn=5TTCF#units" data-bn="5TTCF">Fifth Battalion <em>5TTCF</em></a><a href="battalions.html?bn=6TTCF#units" data-bn="6TTCF">Sixth Battalion <em>6TTCF</em></a><a href="battalions.html?bn=7TTCF#units" data-bn="7TTCF">Seventh Battalion <em>7TTCF</em></a><a href="battalions.html?bn=SSB#units" data-bn="SSB">Service Support Battalion <em>SSB</em></a></div></div>
 <a href="activities.html">Activities</a><a href="gallery.html">Gallery</a><div class="drop"><button type="button" aria-expanded="false" aria-controls="m4">News<span aria-hidden="true">▾</span></button><div class="menu" id="m4"><a href="news.html#news">News &amp; Events</a><a href="news.html#calendar">Event Calendar</a><a href="activities.html#standings" data-for="standings" hidden>Competition Results</a></div></div>
 <div class="drop"><button type="button" aria-expanded="false" aria-controls="m3">Get Involved<span aria-hidden="true">▾</span></button><div class="menu" id="m3"><a href="join.html?type=Cadet#join" data-type="Cadet">Be a Cadet</a><a href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer">Volunteer</a><a href="join.html#parents">Parents &amp; Guardians</a><a href="join.html#downloads" data-for="downloads" hidden>Downloads</a></div></div>
-<a class="btn" href="join.html">Join Us</a></nav>
+<a class="btn mob find" href="battalions.html#units">Find a Battalion</a><a class="btn mob" href="join.html">Join Us</a></nav>
 <button class="icon" id="theme" aria-label="Toggle dark mode">◐</button>
 <button class="icon" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+<div class="cta"><a class="find" href="battalions.html#units">Find a Battalion</a><a class="join" href="join.html">Join Us</a></div>
 </div><div id="progress"></div></header>
 <main id="main">
 <div id="notices" role="region" aria-label="Announcements"></div>
 <div class="hero"><div id="heroBg" aria-hidden="true"></div><div class="wrap">
-<div><div class="slides">
+<div><span class="eyebrow">Trinidad and Tobago Cadet Force</span><div class="slides">
 <div class="slide on"><h1>Discipline today.<em>Leaders tomorrow.</em></h1><p>The oldest existing youth organisation in Trinidad and Tobago, building confident, caring citizens since 1910.</p><div class="acts"><a class="btn" href="join.html#join">Join the Force</a><a class="btn ghost" href="battalions.html#units">Find a Unit</a></div></div>
 <div class="slide"><h1>Land. Sea. Air.<em>One Force.</em></h1><p>Seven battalions and a Service Support Battalion, based in secondary schools across both islands.</p><div class="acts"><a class="btn" href="battalions.html#units">Explore Battalions</a></div></div>
 <div class="slide"><h1>Give back.<em>Lead the way.</em></h1><p>Adult volunteers train, mentor and inspire the next generation.</p><div class="acts"><a class="btn" href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer">Volunteer With Us</a></div></div>
-</div><div class="dots" id="dots"></div></div>
+</div><div class="controls"><div class="dots" id="dots"></div><button type="button" id="pause" hidden>Pause slideshow</button></div></div>
 <img class="big" src="crest.png" alt="">
 </div></div>
+<div class="findband"><div class="wrap"><div><h2>Find your battalion</h2><p>Search by your school's name.</p></div>
+<form action="battalions.html#units" method="get" role="search"><input name="q" type="search" aria-label="School name" placeholder="Enter your school's name"><button class="btn" type="submit">Search</button></form></div></div>
 <div id="next" hidden><div class="wrap"><div class="count"><b id="nDays"></b><span id="nUnit"></span></div><div class="what"><small>Next event</small><h2 id="nTitle"></h2><p id="nWhen"></p></div><button type="button" class="btn" id="nAdd">Add to calendar</button></div></div>
-<div class="stats"><div class="wrap"><div><b>1910</b>Established</div><div><b>8</b>Battalions</div><div><b id="nUnits">78</b>School platoons</div><div><b>2</b>Islands, one Force</div></div></div>
-<section><div class="wrap"><div class="grid">
-<a class="card path" href="join.html?type=Cadet#join" data-type="Cadet"><h3>Be a Cadet</h3><p>Adventure, friendship and skills for secondary school students.</p><strong>Start here →</strong></a>
-<a class="card path" href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer"><h3>Volunteer</h3><p>Share your time and experience as an officer, instructor or helper.</p><strong>Get involved →</strong></a>
-<a class="card path" href="join.html#parents"><h3>Parents</h3><p>What your child will do, and how to support them.</p><strong>Learn more →</strong></a>
+<section class="explore"><div class="wrap"><h2>Where would you like to explore?</h2><p class="lead">Find what is on offer for cadets, adult volunteers and parents, and the activities that make up cadet life.</p><div class="tiles">
+<a class="tile" href="activities.html"><span class="pic" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="48"/><path pathLength="1" d="m60 22 12 38-12 38-12-38ZM48 60h24M60 4v16M60 100v16M4 60h16M100 60h16"/></svg></span><span class="body"><b>Activities</b><span>Drill, orienteering, first aid, rappelling, range days and more.</span></span></a>
+<a class="tile" href="join.html?type=Cadet#join" data-type="Cadet"><span class="pic" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 4)"><path pathLength="1" d="m24 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 55l14-2Z"/><path pathLength="1" d="m62 24 8 17 19 2.500-14 13 3.500 19L62 66l-16.500 9.500L49 56.500l-14-13L54 41Z"/><path pathLength="1" d="m100 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"/></g></svg></span><span class="body"><b>Cadets</b><span>Find out how to join and make the most of your time as a cadet.</span></span></a>
+<a class="tile" href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer"><span class="pic" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 10 102 24V58C102 84 84 101 60 111 36 101 18 84 18 58V24Z"/><path pathLength="1" d="M60 23 90 33V58C90 76 78 89 60 98 42 89 30 76 30 58V33Z"/><path pathLength="1" d="m60 40 6 13 14 1.5-10.5 9.500 3 14L60 71l-12.500 7 3-14L40 54.500 54 53Z"/></svg></span><span class="body"><b>Adult volunteers</b><span>Help train and mentor the next generation, and build your own skills.</span></span></a>
+<a class="tile" href="join.html#parents"><span class="pic" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M44 12h32v32h32v32H76v32H44V76H12V44h32Z"/><path pathLength="1" d="M22 60h22l7-14 14 30 8-16h25"/></svg></span><span class="body"><b>Parents and guardians</b><span>What your child will do, what we need from you and how to support them.</span></span></a>
 </div></div></section>
+<section class="band"><div class="wrap split"><div><span class="eyebrow">About the Cadet Force</span><h2 class="shout">Be part of something bigger</h2>
+<p><strong>A voluntary, military structured national youth organisation for young people in the secondary school system.</strong></p>
+<p>We develop our cadets through military training, leadership, personal development and civic responsibility.</p>
+<div class="acts"><a class="btn" href="join.html#join">Join us now</a><a class="btn ghost" href="about.html#about">More about us</a></div></div>
+<div class="photo" data-pic="1" aria-hidden="true"><img src="crest.png" alt=""></div></div></section>
+<section class="gains"><div class="wrap three">
+<div class="gain g1"><div class="photo" data-pic="2" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 24 60 48l40-24M20 50l40 24 40-24M20 76l40 24 40-24"/></svg></div><h3>Benefits to cadets</h3><ul><li>Leadership and teamwork experience</li><li>Confidence and self-discipline</li><li>Orienteering, rappelling and water safety</li><li>First aid training</li></ul><a class="btn" href="join.html?type=Cadet#join" data-type="Cadet">Join as a cadet</a></div>
+<div class="gain g2"><div class="photo" data-pic="3" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 18H18v94h84V18H90M44 10h32v18H44ZM34 50l6 6 11-12M62 52h28M34 74l6 6 11-12M62 76h28M34 96h56"/></svg></div><h3>Benefits to volunteers</h3><ul><li>The chance to lead, mentor and support others</li><li>A place to share your skills and experience</li><li>Your own leadership development</li><li>Service to your community</li></ul><a class="btn" href="join.html?type=Adult%20volunteer#join" data-type="Adult volunteer">Join as a volunteer</a></div>
+<div class="gain g3"><div class="photo" data-pic="4" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="40" r="30"/><circle pathLength="1" cx="60" cy="40" r="13"/><path pathLength="1" d="m39 19 12 12M81 19 69 31M39 61l12-12M81 61 69 49M6 90q13.500-14 27 0t27 0 27 0 27 0M6 108q13.500-14 27 0t27 0 27 0 27 0"/></svg></div><h3>Benefits to the nation</h3><ul><li>Young people with a sense of civic responsibility</li><li>Positive activity for students on both islands</li><li>Future leaders who understand service</li><li>A tradition carried on since 1910</li></ul><a class="btn" href="about.html#history">Our history</a></div>
+</div></section>
+<div class="stats"><div class="wrap"><div><b>1910</b>Established</div><div><b>8</b>Battalions</div><div><b id="nUnits">78</b>School platoons</div><div><b>2</b>Islands, one Force</div></div></div>
 <section id="latest" class="alt"><div class="wrap two">
 <div><span class="eyebrow">Latest</span><h2>News</h2><div class="grid" id="newsList" data-limit="2"></div><p class="more"><a href="news.html">All news</a></p></div>
 <div><span class="eyebrow">Diary</span><h2>Coming up</h2><div id="eventList" data-limit="3"></div><p class="more"><a href="news.html#calendar">Event calendar</a></p></div>
 </div></section>
+<section class="joinband"><div class="panel"><span class="eyebrow">Start your journey</span><h2 class="shout">Join the Cadet Force today</h2><div class="acts"><a class="btn" href="join.html#join">Join us</a><a class="btn ghost" href="battalions.html#units">Find a battalion</a></div></div><div class="photo" data-pic="5" aria-hidden="true"><img src="crest.png" alt=""></div></section>
 </main>
 <button id="top" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>
-<footer id="contact"><div class="wrap"><div class="grid">
-<div><h4>Trinidad and Tobago Cadet Force</h4><p>God &amp; Country</p></div>
-<div><h4>Regimental Headquarters</h4><p>68 Abercromby Street<br>Port of Spain<br>(868) 627-5884</p><a href="mailto:ttcfpublicaffairs@mns.gov.tt" style="overflow-wrap:anywhere">ttcfpublicaffairs@mns.gov.tt</a></div>
-<div><h4>Quick links</h4><a href="battalions.html#units">Find a Unit</a><a href="join.html#join">Join Us</a><a href="join.html#faq">FAQs</a></div>
-<div><h4>Follow us</h4><div class="social"><a href="https://www.tiktok.com/@ttcadets" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@ttcf" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ttcadets" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/14v4tsso764/" target="_blank" rel="noopener">Facebook</a></div></div>
-</div><p style="margin-top:30px;font-size:.85rem">© <span id="yr"></span> Trinidad and Tobago Cadet Force</p></div></footer>
-<script src="site.js?v=1"></script>
+<footer id="contact"><div class="wrap cols">
+<div class="who-foot"><img src="crest.png" alt=""><b>Trinidad and Tobago<br>Cadet Force</b><div class="social"><a href="https://www.tiktok.com/@ttcadets" target="_blank" rel="noopener">TikTok</a><a href="https://youtube.com/@ttcf" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ttcadets" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/14v4tsso764/" target="_blank" rel="noopener">Facebook</a></div></div>
+<div><h4>Contact and support</h4><p>Regimental Headquarters<br>68 Abercromby Street<br>Port of Spain</p><p>(868) 627-5884</p><a href="mailto:ttcfpublicaffairs@mns.gov.tt">ttcfpublicaffairs@mns.gov.tt</a></div>
+<div><h4>Quick links</h4><a href="battalions.html#units">Find a battalion</a><a href="join.html#join">Join us</a><a href="join.html#faq">FAQs</a><a href="join.html#downloads" data-for="downloads" hidden>Downloads</a><a href="https://dieffg.github.io/" target="_blank" rel="noopener">Portal login</a></div>
+<div><h4>Explore the Force</h4><a href="about.html#about">About us</a><a href="about.html#history">Our history</a><a href="activities.html">Activities</a><a href="gallery.html">Gallery</a><a href="news.html">News and events</a></div>
+</div><div class="legal"><div class="wrap">© <span id="yr"></span> Trinidad and Tobago Cadet Force. God and Country.</div></div></footer>
+<script src="site.js?v=3"></script>
 </body>
 </html>

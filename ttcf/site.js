@@ -290,14 +290,24 @@ function drawFaqs(){
   if(!faqs||!has("faqList"))return; // the questions written in the page stay until the Sheet sends some
   $("#faqList").replaceChildren(...faqs.map(f=>{const d=el("details");d.append(el("summary",f.question),el("p",f.answer));return d;}));
 }
+/* Home page panels use your gallery photos once there are some; featured ones first. */
+function drawPhotos(){
+  const pics=gallery.filter(g=>/^https:/i.test(g.image||"")).sort((a,b)=>!!b.featured-!!a.featured).map(g=>g.image);
+  if(!pics.length)return;
+  document.querySelectorAll(".tile .pic,[data-pic]").forEach((n,i)=>{
+    const u=pics[i%pics.length].replace(/sz=w\d+/,"sz=w1000").replace(/["\\\n]/g,encodeURIComponent);
+    n.style.backgroundImage='url("'+u+'")';n.classList.add("has-photo");
+  });
+}
 function drawAll(){
+  drawPhotos();
   drawFaqs();
   drawGallery();
   drawTeam();
   if(has("bns")){
   const one=B.find(b=>b[0]===picked);
   if(!one)picked="";
-  $("#units h1").textContent=one?one[1]+" "+one[0]:"Our battalions";
+  $("#units h2").textContent=one?one[1]+" "+one[0]:"Our battalions";
   $("#units .lead").textContent=one?"Schools in this battalion. Search below to find yours.":"Choose a battalion, or search for your school.";
   $("#units").classList.toggle("one",!!one);
   $("#bns").replaceChildren(...B.filter(b=>!one||b===one).map(b=>{
@@ -371,12 +381,17 @@ function show(i){
   $(".hero").classList.toggle("photo",!!image);
   if(image)$("#heroBg").style.backgroundImage='url("'+image.replace(/["\\\n]/g,encodeURIComponent)+'")';
 }
+let paused=false;
+const run=()=>{clearInterval(timer);timer=setInterval(()=>show((cur+1)%slides.length),7000);};
+if(has("pause"))$("#pause").onclick=()=>{paused=!paused;if(paused)clearInterval(timer);else run();$("#pause").textContent=paused?"Play slideshow":"Pause slideshow";};
 function startSlides(){
   clearInterval(timer);slides=[...document.querySelectorAll(".slide")];
   $("#dots").replaceChildren(...slides.map((_,i)=>{const b=el("button");b.setAttribute("aria-label","Slide "+(i+1));b.onclick=()=>{clearInterval(timer);show(i)};return b;}));
   $("#dots").hidden=slides.length<2;
   show(0);
-  if(slides.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>show((cur+1)%slides.length),7000);
+  const moving=slides.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("#pause").hidden=!moving;
+  if(moving&&!paused)run();
 }
 function setSlides(list){
   if(!has("dots"))return;
@@ -480,7 +495,7 @@ if(!calm&&"IntersectionObserver" in window){
 if(mouse){
   let tilted=null,pulled=null;
   document.addEventListener("pointermove",e=>{
-    const spot=e.target.closest(".card,.act,.member,.bn,.finder,.hero,#form,.shot");
+    const spot=e.target.closest(".card,.act,.member,.bn,.finder,#form,.shot");
     if(spot){const r=spot.getBoundingClientRect();spot.classList.add("spot");spot.style.setProperty("--mx",e.clientX-r.left+"px");spot.style.setProperty("--my",e.clientY-r.top+"px");}
     if(calm)return;
     const card=e.target.closest(".card,.act,.shot:not(:disabled)");
@@ -497,6 +512,7 @@ if(mouse){
 }
 
 /* ---- start ---- */
+if(has("q")&&ASK.get("q"))$("#q").value=ASK.get("q");
 drawAll();
 try{const kept=JSON.parse(sessionStorage.getItem("ttcf-content"));if(kept&&kept.ok){apply(kept);jump();}}catch(e){}
 loadSheet();
