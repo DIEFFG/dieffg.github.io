@@ -230,6 +230,15 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.shot:first-child{grid-row:span 1}}
 @media(max-width:600px){.gallery{grid-template-columns:1fr}.shot:first-child{grid-column:auto}#viewer .bar{flex-wrap:wrap}#viewer .bar div{width:100%}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}*{transition:none!important;scroll-behavior:auto!important}}
+.bento{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.act{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:24px;min-height:148px;padding-right:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px #00241614;transition:transform .18s ease-out,box-shadow .2s,border-color .2s}
+.act:hover{border-color:#00804f;box-shadow:0 12px 28px #00241624}
+.act svg{grid-area:1/1/5/2;width:100%;height:100%;box-sizing:border-box;padding:0 30px;background:#00361f;border-right:3px solid var(--gold);fill:none;stroke:#fff;stroke-width:4.500;stroke-linecap:round;stroke-linejoin:round;transition:background .2s,stroke .2s}
+.act:hover svg{background:#00482a;stroke:var(--gold2)}
+.act h3{grid-area:2/2;margin:20px 0 4px;font-size:1.4rem;line-height:1.15}
+.act p{grid-area:3/2;margin:0 0 20px;color:var(--mute);line-height:1.55}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.act{grid-template-columns:76px minmax(0,1fr);column-gap:16px;padding-right:16px}.act svg{padding:0 17px}.act h3{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -315,18 +324,17 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 <div class="finder"><label for="q">Search schools</label><input id="q" type="search" placeholder="Type a school name, e.g. Fatima"><p id="count" aria-live="polite"></p><ul id="results"></ul></div>
 </div></section>
 
-<section id="activities" class="alt"><div class="wrap"><span class="eyebrow">What cadets do</span><h2>Training and activities</h2><p class="lead">Learn, compete and serve.</p><div class="grid">
-<div class="card"><h3>Star Training</h3><p>Progress through the star syllabus and sit examinations.</p></div>
-<div class="card"><h3>The Shield Competition</h3><p>Platoons compete across a series of events for the Shield.</p></div>
-<div class="card"><h3>Drill</h3><p>Precision, teamwork and words of command in the Inter-Platoon Drill Competition.</p></div>
-<div class="card"><h3>Public Speaking</h3><p>Cadets build confidence and compete in the Inter-Platoon Public Speaking Competition.</p></div>
-<div class="card"><h3>Orienteering</h3><p>Map, compass and quick thinking in the field.</p></div>
-<div class="card"><h3>Records &amp; Military Knowledge</h3><p>Platoons are reviewed on their administration and what they know.</p></div>
-
-<div class="card"><h3>First Aid Training</h3><p>Learn how to respond calmly and care for others in an emergency.</p></div>
-<div class="card"><h3>Rappelling</h3><p>Build courage and trust while descending by rope under trained supervision.</p></div>
-<div class="card"><h3>Range Days</h3><p>Supervised range practice with a strong focus on safety, discipline and marksmanship.</p></div>
-<div class="card"><h3>Water Safety</h3><p>Develop confidence and good judgement in and around water.</p></div>
+<section id="activities" class="alt"><div class="wrap"><span class="eyebrow">What cadets do</span><h2>Training and activities</h2><p class="lead">Learn, compete and serve.</p><div class="bento">
+<article class="act a-shield"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 10 102 24V58C102 84 84 101 60 111 36 101 18 84 18 58V24Z"/><path pathLength="1" d="M60 23 90 33V58C90 76 78 89 60 98 42 89 30 76 30 58V33Z"/><path pathLength="1" d="m60 40 6 13 14 1.5-10.5 9.500 3 14L60 71l-12.500 7 3-14L40 54.500 54 53Z"/></svg><h3>The Shield Competition</h3><p>Platoons compete across a series of events for the Shield.</p></article>
+<article class="act a-star"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 4)"><path pathLength="1" d="m24 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 55l14-2Z"/><path pathLength="1" d="m62 24 8 17 19 2.500-14 13 3.500 19L62 66l-16.500 9.500L49 56.500l-14-13L54 41Z"/><path pathLength="1" d="m100 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"/></g></svg><h3>Star Training</h3><p>Progress through the star syllabus and sit examinations.</p></article>
+<article class="act a-drill"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 44 60 20l40 24M20 70l40-24 40 24M20 96l40-24 40 24"/></svg><h3>Drill</h3><p>Precision, teamwork and words of command in the Inter-Platoon Drill Competition.</p></article>
+<article class="act a-speak"><svg viewBox="0 0 120 120" aria-hidden="true"><rect pathLength="1" x="44" y="12" width="32" height="58" rx="16"/><path pathLength="1" d="M30 52c0 40 60 40 60 0M60 82v24M40 108h40M46 30h28M46 44h28"/></svg><h3>Public Speaking</h3><p>Cadets build confidence and compete in the Inter-Platoon Public Speaking Competition.</p></article>
+<article class="act a-orient"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="48"/><path pathLength="1" d="m60 22 12 38-12 38-12-38ZM48 60h24M60 4v16M60 100v16M4 60h16M100 60h16"/></svg><h3>Orienteering</h3><p>Map, compass and quick thinking in the field.</p></article>
+<article class="act a-records"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 18H18v94h84V18H90M44 10h32v18H44ZM34 50l6 6 11-12M62 52h28M34 74l6 6 11-12M62 76h28M34 96h56"/></svg><h3>Records &amp; Military Knowledge</h3><p>Platoons are reviewed on their administration and what they know.</p></article>
+<article class="act a-aid"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M44 12h32v32h32v32H76v32H44V76H12V44h32Z"/><path pathLength="1" d="M22 60h22l7-14 14 30 8-16h25"/></svg><h3>First Aid Training</h3><p>Learn how to respond calmly and care for others in an emergency.</p></article>
+<article class="act a-rappel"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M46 8h14c22 0 36 14 36 36v26c0 25-15 40-36 40S26 96 26 76V28C26 16 34 8 46 8Z"/><path pathLength="1" d="M48 24h12c13 0 21 8 21 21v24c0 15-9 25-21 25S41 85 41 72V28"/><path pathLength="1" d="M26 44l15 14"/><path pathLength="1" d="M4 112C34 108 44 94 61 94s29 4 55-22"/></svg><h3>Rappelling</h3><p>Build courage and trust while descending by rope under trained supervision.</p></article>
+<article class="act a-range"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="50"/><circle pathLength="1" cx="60" cy="60" r="32"/><circle pathLength="1" cx="60" cy="60" r="14"/><path pathLength="1" d="M60 2v30M60 88v30M2 60h30M88 60h30"/></svg><h3>Range Days</h3><p>Supervised range practice with a strong focus on safety, discipline and marksmanship.</p></article>
+<article class="act a-water"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="40" r="30"/><circle pathLength="1" cx="60" cy="40" r="13"/><path pathLength="1" d="m39 19 12 12M81 19 69 31M39 61l12-12M81 61 69 49M6 90q13.500-14 27 0t27 0 27 0 27 0M6 108q13.500-14 27 0t27 0 27 0 27 0"/></svg><h3>Water Safety</h3><p>Develop confidence and good judgement in and around water.</p></article>
 </div></div></section>
 
 <section id="gallery"><div class="wrap"><span class="eyebrow">Gallery</span><h2>Cadets in action</h2><p class="lead">Moments from training, competitions, camps and parades.</p>
@@ -609,17 +617,17 @@ if(!calm&&"IntersectionObserver" in window){
     const t=x.target;io.unobserve(t);t.classList.add("in");
     setTimeout(()=>t.classList.remove("reveal","in"),1000);
   }),{rootMargin:"0px 0px -60px 0px"});
-  document.querySelectorAll("section .eyebrow,section h2,.lead,section .grid,.team,.hist,.sub,.now,.chips,.gallery,.bns,.finder,.time,#eventList,details,#form,.stats .wrap").forEach(n=>{n.classList.add("reveal");io.observe(n);});
+  document.querySelectorAll("section .eyebrow,section h2,.lead,section .grid,.bento,.team,.hist,.sub,.now,.chips,.gallery,.bns,.finder,.time,#eventList,details,#form,.stats .wrap").forEach(n=>{n.classList.add("reveal");io.observe(n);});
 }
 
 // cursor spotlight, tilt cards, magnetic buttons (mouse only)
 if(mouse){
   let tilted=null,pulled=null;
   document.addEventListener("pointermove",e=>{
-    const spot=e.target.closest(".card,.member,.bn,.finder,.hero,#form,.shot");
+    const spot=e.target.closest(".card,.act,.member,.bn,.finder,.hero,#form,.shot");
     if(spot){const r=spot.getBoundingClientRect();spot.classList.add("spot");spot.style.setProperty("--mx",e.clientX-r.left+"px");spot.style.setProperty("--my",e.clientY-r.top+"px");}
     if(calm)return;
-    const card=e.target.closest(".card,.shot:not(:disabled)");
+    const card=e.target.closest(".card,.act,.shot:not(:disabled)");
     if(tilted&&tilted!==card)tilted.style.transform="";
     tilted=card;
     if(card){const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
