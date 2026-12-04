@@ -426,3 +426,14 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 @media(min-width:1021px){.titlelogo{margin-top:-34px}}
 #nMore{display:inline-block;margin-top:4px;font-weight:700;color:inherit;text-decoration:underline}
 #nMore[hidden]{display:none}
+/* Our History stories from the Sheet */
+#story{display:grid;gap:28px;margin:8px 0 34px}
+#story:empty{display:none}
+.chapter{display:flex;gap:28px;align-items:flex-start;border-left:4px solid var(--gold);padding-left:22px}
+.chapter>div{flex:1;min-width:0}
+.chapter h3{margin:8px 0 4px}
+.chapter p{white-space:pre-line;max-width:70ch;overflow-wrap:anywhere}
+.chapter img{flex:none;width:min(320px,38%);height:auto}
+.hist small{opacity:.75}
+.now[hidden]{display:none}
+@media(max-width:640px){.chapter{flex-direction:column;gap:14px;padding-left:16px}.chapter img{width:100%}}

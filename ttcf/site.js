@@ -346,7 +346,7 @@ function drawAll(){
   }
   if(has("nUnits"))$("#nUnits").textContent=units.length;
   if(has("newsList"))$("#newsList").replaceChildren(...news.slice(0,+$("#newsList").dataset.limit||news.length).map(n=>{const c=el("article",null,"card");c.append(el("span",n.date,"tag"),el("h3",n.title),el("p",n.body));return c;}));
-  drawEvents();drawCalendar();drawNotices();drawResults();drawDownloads();
+  drawEvents();drawCalendar();drawNotices();drawResults();drawDownloads();drawHistory();
   drawUnits();
 }
 if(has("q"))$("#q").oninput=drawUnits;
@@ -358,10 +358,46 @@ function report(lines){
   box.append(el("strong","Connection check"),...lines.map(t=>el("p",t)));
   document.body.append(box);
 }
+let story=[],chiefs=[];
+function drawHistory(){
+  if(!has("history"))return;
+  const sec=document.getElementById("history"),lead=sec.querySelector(".lead");
+  const intro=story.filter(x=>!x.year&&!x.heading&&x.text),chapters=story.filter(x=>x.year||x.heading);
+  if(intro.length){lead.textContent=intro.map(x=>x.text).join("\n\n");lead.style.whiteSpace="pre-line";}
+  let box=document.getElementById("story");
+  if(!box){box=el("div");box.id="story";lead.after(box);}
+  box.replaceChildren(...chapters.map(x=>{
+    const a=el("article",null,"chapter"),d=el("div");
+    if(x.year)d.append(el("span",x.year,"tag"));
+    if(x.heading)d.append(el("h3",x.heading));
+    if(x.text)d.append(el("p",x.text));
+    a.append(d);
+    const url=safe(x.image);
+    if(/^https?:/i.test(url)){const i=el("img");i.src=url;i.alt=x.heading||x.year;i.loading="lazy";i.referrerPolicy="no-referrer";i.onerror=()=>i.remove();a.append(i);}
+    return a;
+  }));
+  if(!chiefs.length)return;
+  const past=chiefs.filter(c=>!c.current),now=chiefs.filter(c=>c.current);
+  if(past.length)sec.querySelector(".hist").replaceChildren(...past.map(c=>{
+    const li=el("li"),name=el("span",c.name);
+    if(c.appointment)name.append(el("small",c.appointment));
+    li.append(el("b",c.years),name);return li;
+  }));
+  sec.querySelectorAll(".now.added").forEach(n=>n.remove());
+  const first=sec.querySelector(".now");
+  first.hidden=!now.length;
+  let last=first;
+  now.forEach((c,i)=>{
+    const p=i?el("p",null,"now added"):first;
+    p.replaceChildren(...(c.years?[el("span",c.years,"tag")," "]:[]),el("strong",c.name),c.appointment?", "+c.appointment:"");
+    if(i){last.after(p);last=p;}
+  });
+}
 function apply(d){
   const count=k=>(d[k]||[]).length;
   if(count("news"))news=d.news; if(count("events"))events=d.events; if(count("faqs"))faqs=d.faqs;
   notices=d.notices||[];results=d.results||[];downloads=d.downloads||[];
+  story=d.history||[];chiefs=d.commandants||[];
   if(count("slides"))setSlides(d.slides); if(count("units"))units=d.units;
   if(count("team"))team=d.team; if(count("gallery"))gallery=d.gallery;
   drawAll();
@@ -385,8 +421,8 @@ async function loadSheet(){
   try{sessionStorage.setItem("ttcf-content",text)}catch(e){}
   jump();
   const lines=["Connected to the web app."];
-  if(!(d.version>=10))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
-  ["news","events","notices","slides","results","downloads","faqs","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
+  if(!(d.version>=12))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
+  ["history","commandants","news","events","notices","slides","results","downloads","faqs","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
   report(lines);
 }
 
