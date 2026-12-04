@@ -239,6 +239,8 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 .act p{grid-area:3/2;margin:0 0 20px;color:var(--mute);line-height:1.55}
 @media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.act{grid-template-columns:76px minmax(0,1fr);column-gap:16px;padding-right:16px}.act svg{padding:0 17px}.act h3{font-size:1.2rem}}
+.event .when{margin:2px 0}
+.event .when strong{font-weight:700}
 </style>
 </head>
 <body>
@@ -496,7 +498,7 @@ function drawAll(){
   sel.replaceChildren(new Option("Select (optional)",""),new Option("My school is not listed"),...[...new Set(units.map(u=>u.school))].sort().map(s=>new Option(s)));
   sel.value=keep; $("#nUnits").textContent=units.length;
   $("#newsList").replaceChildren(...news.map(n=>{const c=el("article",null,"card");c.append(el("span",n.date,"tag"),el("h3",n.title),el("p",n.body));return c;}));
-  $("#eventList").replaceChildren(...events.map(n=>{const r=el("div",null,"event"),d=el("div");d.append(el("span",n.date,"tag"),el("h3",n.title),el("p",n.body));r.append(d);return r;}));
+  $("#eventList").replaceChildren(...events.map(n=>{const r=el("div",null,"event"),d=el("div");d.append(el("span",n.date,"tag"),el("h3",n.title));[["Time",n.time],["Venue",n.venue]].forEach(([k,v])=>{if(v){const p=el("p",null,"when");p.append(el("strong",k+": "),v);d.append(p);}});if(n.body)d.append(el("p",n.body));r.append(d);return r;}));
   drawUnits();
 }
 $("#q").oninput=drawUnits;
@@ -523,7 +525,7 @@ async function loadSheet(){
   if(count("team"))team=d.team; if(count("gallery"))gallery=d.gallery;
   drawAll();
   const lines=["Connected to the web app."];
-  if(!(d.version>=6))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
+  if(!(d.version>=7))lines.push("The deployment is running OLD code. Use Deploy, Manage deployments, Edit, New version, Deploy.");
   ["news","events","team","units","gallery"].forEach(k=>lines.push(k+": "+count(k)+" rows received"));
   report(lines);
 }
