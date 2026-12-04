@@ -316,6 +316,7 @@ function drawAll(){
     const title=el("b",b[1]+" ");title.append(el("em",b[0]));
     d.append(title,el("small",n+" school platoons"));
     card.append(d);
+    const logo=el("img",null,"bnlogo");logo.alt="";logo.onerror=()=>logo.remove();logo.src="logo-"+b[0]+".png";card.append(logo);
     return card;
   }));
   }

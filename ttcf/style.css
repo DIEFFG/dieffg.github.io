@@ -410,3 +410,8 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 @media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div{border:0;padding:0}}
 #top{bottom:20px}
 @media(prefers-reduced-motion:reduce){.tile:hover{translate:none}}
+/* battalion badges */
+.bn>span{flex:1;min-width:0}
+.bnlogo{flex:none;width:72px;height:72px;object-fit:contain;margin-left:auto}
+.one .bnlogo{width:110px;height:110px}
+@media(max-width:420px){.bnlogo{width:60px;height:60px}.one .bnlogo{width:80px;height:80px}}
