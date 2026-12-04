@@ -275,5 +275,5 @@ section[id]{scroll-margin-top:70px}
 h1.page{font-size:clamp(2rem,4vw,3rem);line-height:1.1;text-transform:uppercase;color:var(--head);margin:0 0 6px}
 .more{margin-top:24px}.more a{color:inherit;font-weight:700}
 nav>a.active:after{transform:scaleX(1)}
-.one .bns{grid-template-columns:1fr}.one .bn{cursor:default;pointer-events:none}.one #results{max-height:none}
-.allbn{justify-self:start;background:none;border:1px solid var(--g6);color:var(--ink);border-radius:4px;padding:9px 16px;cursor:pointer;font:inherit;font-weight:600}.allbn:hover{background:var(--g6);color:#fff}
+a.bn{text-decoration:none}.one .bns{grid-template-columns:1fr}.one .bn{cursor:default;pointer-events:none;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.one #results{max-height:none}
+.allbn{justify-self:start;color:var(--ink);border:1px solid var(--g6);border-radius:4px;padding:9px 16px;text-decoration:none;font-weight:600}.allbn:hover{background:var(--g6);color:#fff}
