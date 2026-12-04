@@ -415,3 +415,9 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 .bnlogo{flex:none;width:72px;height:72px;object-fit:contain;margin-left:auto}
 .one .bnlogo{width:110px;height:110px}
 @media(max-width:420px){.bnlogo{width:60px;height:60px}.one .bnlogo{width:80px;height:80px}}
+
+/* battalion badge sits at the top, to the right of the name */
+.bn{align-items:flex-start;gap:12px}
+.bnlogo{align-self:flex-start}
+.one .bn>span{flex:0 1 auto}
+.one .bnlogo{margin-left:12px}
