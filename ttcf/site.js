@@ -197,24 +197,37 @@ function eventCard(ev){
   if(ev.iso&&ev.iso>=todayIso())d.append(calButton(ev));
   r.append(d);return r;
 }
-const upcoming=()=>events.filter(e=>!e.iso||e.iso>=todayIso()).sort((a,b)=>(a.iso||"9999").localeCompare(b.iso||"9999"));
+const startsAt=e=>{const t=clock(e.time);return t?t.h*60+t.min:1440};
+const inOrder=(a,b)=>(a.iso||"9999").localeCompare(b.iso||"9999")||startsAt(a)-startsAt(b);
+/* Trinidad and Tobago is UTC-4. An event with no readable time lasts the whole day. */
+const finished=e=>!!clock(e.time)&&Date.now()>=utc(e.iso)+(startsAt(e)+240+120)*60000;
+const upcoming=()=>events.filter(e=>!e.iso||e.iso>=todayIso()).sort(inOrder);
 function drawEvents(){
   if(has("eventList")){
     const list=upcoming().slice(0,+$("#eventList").dataset.limit||5);
     $("#eventList").replaceChildren(...(list.length?list.map(eventCard):[el("p","No upcoming events have been announced.")]));
   }
+  drawNext();
+}
+function drawNext(){
   if(!has("next"))return;
-  const next=upcoming().find(e=>e.iso);
+  const left=upcoming().filter(e=>e.iso&&!finished(e)),next=left[0];
   $("#next").hidden=!next;
+  let more=$("#nMore");
+  if(!more){more=el("a");more.id="nMore";$("#nWhen").after(more);}
+  more.hidden=true;
   if(next){
-    const days=Math.round((utc(next.iso)-utc(todayIso()))/86400000);
+    const days=Math.round((utc(next.iso)-utc(todayIso()))/86400000),others=left.filter(e=>e.iso===next.iso).length-1;
     $("#nDays").textContent=days===0?"Today":days;$("#nUnit").textContent=days===0?"":days===1?"day to go":"days to go";
     $("#nTitle").textContent=next.title;
     $("#nWhen").textContent=[longDate(next.iso),next.time,next.venue].filter(Boolean).join(" · ");
+    if(others>0){more.hidden=false;more.textContent="+"+others+" more "+(days===0?"today":"that day");more.href="news.html?day="+next.iso+"#calendar";}
     $("#nAdd").onclick=()=>addToCalendar(next);
   }
 }
+if(has("next"))setInterval(drawNext,60000);
 let month=null,chosen="",moved=false;
+{const day=new URLSearchParams(location.search).get("day")||"";if(/^\d{4}-\d\d-\d\d$/.test(day)){chosen=day;month=day.slice(0,7);moved=true;}}
 function drawCalendar(){
   if(!has("cGrid"))return;
   const today=todayIso();
@@ -229,7 +242,7 @@ function drawCalendar(){
   const cells=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>el("div",d,"dow"));
   for(let i=0;i<first;i++)cells.push(el("div",null,"day empty"));
   for(let n=1;n<=length;n++){
-    const iso=month+"-"+String(n).padStart(2,"0"),on=shown.filter(e=>e.iso===iso);
+    const iso=month+"-"+String(n).padStart(2,"0"),on=shown.filter(e=>e.iso===iso).sort(inOrder);
     const c=el(on.length?"button":"div",null,"day"+(on.length?" has":"")+(iso===today?" today":""));
     c.append(el("b",n));
     if(on.length){
@@ -241,7 +254,7 @@ function drawCalendar(){
     cells.push(c);
   }
   $("#cGrid").replaceChildren(...cells);
-  const list=shown.filter(e=>chosen?e.iso===chosen:e.iso.startsWith(month)).sort((a,b)=>a.iso.localeCompare(b.iso));
+  const list=shown.filter(e=>chosen?e.iso===chosen:e.iso.startsWith(month)).sort(inOrder);
   $("#cList").replaceChildren(el("h3",chosen?longDate(chosen):"Events in "+MONTHS[m-1]),...(list.length?list.map(eventCard):[el("p","No events match.")]));
 }
 function step(n){const [y,m]=month.split("-").map(Number),d=new Date(Date.UTC(y,m-1+n,1));month=d.toISOString().slice(0,7);moved=true;chosen="";drawCalendar();}
@@ -308,7 +321,9 @@ function drawAll(){
   if(has("bns")){
   const one=B.find(b=>b[0]===picked);
   if(!one)picked="";
-  $("#units h2").textContent=one?one[1]+" "+one[0]:"Our battalions";
+  $("#units h2").replaceChildren(el("span",one?one[1]+" "+one[0]:"Our battalions"));
+  const badge=(code,cls)=>{const i=el("img",null,cls);i.alt="";i.onerror=()=>i.remove();i.src="logo-"+code+".png";return i};
+  if(one)$("#units h2").append(badge(one[0],"titlelogo"));
   $("#units .lead").textContent=one?"Schools in this battalion. Search below to find yours.":"Choose a battalion, or search for your school.";
   $("#units").classList.toggle("one",!!one);
   $("#bns").replaceChildren(...B.filter(b=>!one||b===one).map(b=>{
@@ -317,7 +332,7 @@ function drawAll(){
     const title=el("b",b[1]+" ");title.append(el("em",b[0]));
     d.append(title,el("small",n+" school platoons"));
     card.append(d);
-    const logo=el("img",null,"bnlogo");logo.alt="";logo.onerror=()=>logo.remove();logo.src="logo-"+b[0]+".png";card.append(logo);
+    if(!one)card.append(badge(b[0],"bnlogo"));
     return card;
   }));
   }

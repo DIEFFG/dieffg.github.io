@@ -413,11 +413,16 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 /* battalion badges */
 .bn>span{flex:1;min-width:0}
 .bnlogo{flex:none;width:72px;height:72px;object-fit:contain;margin-left:auto}
-.one .bnlogo{width:110px;height:110px}
-@media(max-width:420px){.bnlogo{width:60px;height:60px}.one .bnlogo{width:80px;height:80px}}
+@media(max-width:420px){.bnlogo{width:60px;height:60px}}
 
 /* battalion badge sits at the top, to the right of the name */
 .bn{align-items:flex-start;gap:12px}
 .bnlogo{align-self:flex-start}
-.one .bn>span{flex:0 1 auto}
-.one .bnlogo{margin-left:12px}
+/* one battalion: logo at the top right of the large title */
+.one h2{display:flex;align-items:flex-start;gap:20px}
+.one h2>span{flex:0 1 auto;min-width:0}
+.titlelogo{flex:none;width:120px;height:120px;object-fit:contain}
+@media(max-width:560px){.one h2{gap:12px}.titlelogo{width:76px;height:76px}}
+@media(min-width:1021px){.titlelogo{margin-top:-34px}}
+#nMore{display:inline-block;margin-top:4px;font-weight:700;color:inherit;text-decoration:underline}
+#nMore[hidden]{display:none}
