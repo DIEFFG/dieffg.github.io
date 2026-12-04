@@ -327,7 +327,7 @@ footer .social a:hover{background:var(--gold);border-color:var(--gold);color:#1b
 <section id="activities" class="alt"><div class="wrap"><span class="eyebrow">What cadets do</span><h2>Training and activities</h2><p class="lead">Learn, compete and serve.</p><div class="bento">
 <article class="act a-shield"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 10 102 24V58C102 84 84 101 60 111 36 101 18 84 18 58V24Z"/><path pathLength="1" d="M60 23 90 33V58C90 76 78 89 60 98 42 89 30 76 30 58V33Z"/><path pathLength="1" d="m60 40 6 13 14 1.5-10.5 9.500 3 14L60 71l-12.500 7 3-14L40 54.500 54 53Z"/></svg><h3>The Shield Competition</h3><p>Platoons compete across a series of events for the Shield.</p></article>
 <article class="act a-star"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(0 4)"><path pathLength="1" d="m24 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 55l14-2Z"/><path pathLength="1" d="m62 24 8 17 19 2.500-14 13 3.500 19L62 66l-16.500 9.500L49 56.500l-14-13L54 41Z"/><path pathLength="1" d="m100 40 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z"/></g></svg><h3>Star Training</h3><p>Progress through the star syllabus and sit examinations.</p></article>
-<article class="act a-drill"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 44 60 20l40 24M20 70l40-24 40 24M20 96l40-24 40 24"/></svg><h3>Drill</h3><p>Precision, teamwork and words of command in the Inter-Platoon Drill Competition.</p></article>
+<article class="act a-drill"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 24 60 48l40-24M20 50l40 24 40-24M20 76l40 24 40-24"/></svg><h3>Drill</h3><p>Precision, teamwork and words of command in the Inter-Platoon Drill Competition.</p></article>
 <article class="act a-speak"><svg viewBox="0 0 120 120" aria-hidden="true"><rect pathLength="1" x="44" y="12" width="32" height="58" rx="16"/><path pathLength="1" d="M30 52c0 40 60 40 60 0M60 82v24M40 108h40M46 30h28M46 44h28"/></svg><h3>Public Speaking</h3><p>Cadets build confidence and compete in the Inter-Platoon Public Speaking Competition.</p></article>
 <article class="act a-orient"><svg viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="60" cy="60" r="48"/><path pathLength="1" d="m60 22 12 38-12 38-12-38ZM48 60h24M60 4v16M60 100v16M4 60h16M100 60h16"/></svg><h3>Orienteering</h3><p>Map, compass and quick thinking in the field.</p></article>
 <article class="act a-records"><svg viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 18H18v94h84V18H90M44 10h32v18H44ZM34 50l6 6 11-12M62 52h28M34 74l6 6 11-12M62 76h28M34 96h56"/></svg><h3>Records &amp; Military Knowledge</h3><p>Platoons are reviewed on their administration and what they know.</p></article>
@@ -428,7 +428,7 @@ function drawUnits(){
   $("#count").textContent=list.length+(list.length===1?" unit found":" units found")+(picked?" in "+B.find(b=>b[0]===picked)[1]+" "+picked:"");
   $("#results").replaceChildren(...list.map(u=>{
     const li=el("li"),d=el("div"),btn=el("button","Enquire");
-    d.append(el("strong",u.school),el("small",((B.find(b=>b[0]===u.code)||[])[1]||"")+" "+u.code+" · Platoon "+u.platoon));
+    d.append(el("strong",u.school),el("small",((B.find(b=>b[0]===u.code)||[])[1]||"")+" "+u.code));
     btn.type="button"; btn.onclick=()=>{ $("#school").value=u.school; $("#join").scrollIntoView(); };
     li.append(d,btn); return li;
   }));
