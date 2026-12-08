@@ -149,6 +149,25 @@ var currentUser = null;
       }
       return null;
     }
+    // Part of a video: add start= (or t=) and end= to the YouTube link, e.g. &start=1:45:50&end=2:38:18
+    function clipSeconds(v) {
+      v = String(v || '').trim().toLowerCase(); if (!v) return 0;
+      if (/^\d+(:\d{1,2}){0,2}$/.test(v)) return v.split(':').reduce((t, n) => t * 60 + +n, 0);
+      const m = v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+      return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+    }
+    function clipTimes(url) {
+      const q = {};
+      String(url || '').split('#')[0].split(/[?&]/).slice(1).forEach(p => { const i = p.indexOf('='); if (i > 0) q[p.slice(0, i).toLowerCase()] = p.slice(i + 1).replace(/%3a/gi, ':'); });
+      const start = clipSeconds(q.start || q.t), end = clipSeconds(q.end);
+      return { start: start, end: end > start ? end : 0 };
+    }
+    // the link that opens on YouTube itself, beginning at the chosen start point
+    function watchUrl(url) {
+      const id = ytId(url); if (!id) return url;
+      const c = clipTimes(url);
+      return 'https:\/\/www.youtube.com/watch?v=' + id + (c.start ? '&t=' + c.start + 's' : '');
+    }
     function initFormExtras() {
       document.querySelectorAll('[data-ministry]').forEach(box => { box.innerHTML = MINISTRIES.map(m => `<label class="ministry-opt"><input type="checkbox" value="${esc(m)}" onchange="ministryChanged(this)"><span>${esc(m)}</span></label>`).join(''); });
       ['memberJoined', 'editMemberJoined'].forEach(id => { const e = document.getElementById(id); if (e) e.max = localDate(); });
@@ -1451,7 +1470,7 @@ var currentUser = null;
                   <span class="sermon-speaker"><i data-lucide="user"></i> ${esc(s.speaker)}</span>
                   <span>${formatDate(s.date)}</span>
                 </div>
-                ${s.videourl ? `<a href="${esc(s.videourl)}" target="_blank" class="btn btn-sm btn-outline-purple" style="margin-top: 12px; text-decoration: none;"><i data-lucide="external-link"></i> Watch on ${getVideoPlatform(s.videourl)}</a>` : ''}
+                ${s.videourl ? `<a href="${esc(watchUrl(s.videourl))}" target="_blank" class="btn btn-sm btn-outline-purple" style="margin-top: 12px; text-decoration: none;"><i data-lucide="external-link"></i> Watch on ${getVideoPlatform(s.videourl)}</a>` : ''}
               </div>
             </div>
           `).join('') :
@@ -1470,7 +1489,8 @@ var currentUser = null;
 
     function getEmbedUrl(url) {
       if (!url) return null;
-      const yid = ytId(url); if (yid) return 'https:\/\/www.youtube.com/embed/' + yid + '?rel=0';
+      const yid = ytId(url);
+      if (yid) { const c = clipTimes(url); return 'https:\/\/www.youtube.com/embed/' + yid + '?rel=0' + (c.start ? '&start=' + c.start : '') + (c.end ? '&end=' + c.end : ''); }
       
       if (url.includes('youtube.com/watch')) {
         const videoId = url.split('v=')[1]?.split('&')[0];
@@ -1518,7 +1538,7 @@ var currentUser = null;
           `;
           videoContainer.style.display = 'block';
           externalLink.innerHTML = `
-            <a href="${esc(sermon.videourl)}" target="_blank" class="btn btn-sm btn-outline-purple" style="text-decoration: none;">
+            <a href="${esc(watchUrl(sermon.videourl))}" target="_blank" class="btn btn-sm btn-outline-purple" style="text-decoration: none;">
               <i data-lucide="external-link"></i> Open in ${getVideoPlatform(sermon.videourl)}
             </a>
           `;
@@ -1531,7 +1551,7 @@ var currentUser = null;
           `;
           videoContainer.style.display = 'block';
           externalLink.innerHTML = `
-            <a href="${esc(sermon.videourl)}" target="_blank" class="btn btn-purple" style="text-decoration: none;">
+            <a href="${esc(watchUrl(sermon.videourl))}" target="_blank" class="btn btn-purple" style="text-decoration: none;">
               <i data-lucide="external-link"></i> Watch on ${getVideoPlatform(sermon.videourl)}
             </a>
           `;
