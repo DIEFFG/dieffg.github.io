@@ -447,3 +447,8 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 .hero.vid #heroBg{display:none}
 .hero:before{z-index:1}
 @media(max-width:1020px){#heroVid:after{background:#06130dc4}}
+/* more see-through banner panel when a video plays */
+.hero.vid:before{background:#06130d85}
+.hero.vid .wrap h1,.hero.vid .wrap p,.hero.vid .wrap .kicker,.hero.vid .wrap a#pause{text-shadow:0 1px 3px #000c,0 0 18px #0009}
+#heroVid:after{background:linear-gradient(90deg,#001a1055,#001a1010 60%,#001a1000)}
+@media(max-width:1020px){#heroVid:after{background:#06130d8c}}
