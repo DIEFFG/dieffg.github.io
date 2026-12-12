@@ -437,3 +437,13 @@ footer .cols .social a:hover{background:var(--gold);color:#1f241f}
 .hist small{opacity:.75}
 .now[hidden]{display:none}
 @media(max-width:640px){.chapter{flex-direction:column;gap:14px;padding-left:16px}.chapter img{width:100%}}
+/* background video behind the home banner */
+#heroVid{position:absolute;inset:0;z-index:0;overflow:hidden;container-type:size;background:#001a10;opacity:0;transition:opacity .9s}
+.hero.vid #heroVid{opacity:1}
+#heroVid video,#heroVid iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+#heroVid video{width:100%;height:100%;object-fit:cover}
+#heroVid iframe{width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw)}
+#heroVid:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#001a1099,#001a1022 65%,#001a1000)}
+.hero.vid #heroBg{display:none}
+.hero:before{z-index:1}
+@media(max-width:1020px){#heroVid:after{background:#06130dc4}}
